@@ -4,6 +4,7 @@ import Link from "next/link";
 import SiteHeader from "../components/SiteHeader";
 import BrandLogo from "../components/BrandLogo";
 import PropertyListingsEmbed from "../components/PropertyListingsEmbed";
+import HomeHeroVideo from "../components/HomeHeroVideo";
 import "../components/landing-page.css";
 import "../components/homepage-restored.css";
 
@@ -37,6 +38,7 @@ export default function HomePage() {
   <main id="main-content">
    <section className="gh-hero" aria-labelledby="home-title">
     <Image src="/assets/broadbeach-coast.jpg" alt="Broadbeach coastline on the Gold Coast" fill sizes="100vw" preload />
+    <HomeHeroVideo />
     <div className="gh-hero-copy"><p className="gh-script">Live. Stay. Explore.</p><h1 id="home-title">Your Gold Coast stay,<br />thoughtfully curated.</h1><p>Beautiful holiday homes, memorable local experiences and genuine Gold Coast hospitality—all brought together for an easier, more personal stay.</p><div className="gh-actions"><a className="gh-button gh-button-light" href="#stays">Find your stay <span aria-hidden="true">↗</span></a><a className="gh-link" href="#experiences">Explore experiences <span aria-hidden="true">↗</span></a></div></div>
     <p className="gh-hero-note">Play. Stay. Connect.</p>
    </section>
