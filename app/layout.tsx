@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import SiteAnalytics from "../components/SiteAnalytics";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://goldcoast-accom.com.au"),
   title: "Gold Coast Holiday Accommodation | Gold Coast Accom",
   description: "Boutique Gold Coast stays and memorable local experiences.",
+  verification: { google: "puQb-lIsrbYjSyv9pP6xNPHwdxOMo4AwbeOf391Dik4" },
+  openGraph: {
+    siteName: "Gold Coast Accom", type: "website", locale: "en_AU",
+    images: [{ url: "/assets/broadbeach-coast.jpg", alt: "Gold Coast coastline" }],
+  },
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
@@ -16,9 +23,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-AU">
       <head>{process.env.NODE_ENV === "development" && <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async />}<link rel="preload" href="/assets/playlist-script.woff" as="font" type="font/woff" crossOrigin="anonymous" /></head>
-      <body>{children}</body>
+      <body>{children}<SiteAnalytics /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org", "@graph": [
+          { "@type": "Organization", "@id": "https://goldcoast-accom.com.au/#organization", name: "Gold Coast Accom", url: "https://goldcoast-accom.com.au/", logo: "https://goldcoast-accom.com.au/assets/gca-logo-header.png", email: "info@abmgc.com.au", telephone: "+61400721439", sameAs: ["https://www.instagram.com/goldcoastaccom/"] },
+          { "@type": "WebSite", "@id": "https://goldcoast-accom.com.au/#website", name: "Gold Coast Accom", url: "https://goldcoast-accom.com.au/", inLanguage: "en-AU", publisher: { "@id": "https://goldcoast-accom.com.au/#organization" } },
+        ],
+      }).replace(/</g, "\\u003c") }} /></body>
     </html>
   );
 }

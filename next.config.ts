@@ -19,6 +19,14 @@ export const productionIndexablePaths = [
   "/locations/broadbeach",
   "/locations/burleigh-heads",
   "/accommodation-near-gc-convention-centre",
+  "/blog",
+  "/ultimate-guide-for-goldcoast-business-trip",
+  "/house-keeping",
+  "/airport-transfers-and-chauffuer",
+  "/services",
+  "/nature-based-stays-on-the-gold-coast",
+  "/partner-program",
+  "/sitemap",
 ] as const;
 
 const production = process.env.VERCEL_ENV === "production";
@@ -36,6 +44,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/:path*",
+        has: [{ type: "host", value: ".*\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
         source: production ? productionNoindexPath : "/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
@@ -48,6 +61,9 @@ const nextConfig: NextConfig = {
       { source: "/accomodation", destination: "/properties", permanent: true },
       { source: "/gold-coast-experiences", destination: "/experiences", permanent: true },
       { source: "/local-experiences", destination: "/experiences", permanent: true },
+      { source: "/accomodation-old", destination: "/properties", permanent: true },
+      { source: "/luxury-accommodation-gold-coast-2", destination: "/luxury-accommodation-gold-coast", permanent: true },
+      { source: "/affliate-program", destination: "/partner-program", permanent: true },
       {
         source: "/panoramic-penthouse",
         destination: "https://book.psdirectbooking.com/sites/gold-coast-accommodations/properties/panoramic-penthouse-views",

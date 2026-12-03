@@ -1,5 +1,28 @@
 # Draft release QA
 
+## Launch candidate — 3 December 2026
+
+Base: merged main `48cda9b630675544f667f1bff47dd696eb93fe4b` (PR #1). This branch preserves the merged coastal/video homepage. No DNS change or production release has been made by this branch.
+
+Verified through authorised Google tools:
+- GA4 property `444007545`, stream `8217902186`, measurement ID `G-871KB4KJ7W`, default URL `https://goldcoast-accom.com.au/`. Reuse this stream; the separate old Hostaway property is not the marketing stream.
+- Search Console URL-prefix property `https://goldcoast-accom.com.au/` returns `siteOwner`. Existing HTML verification token retained in the root metadata.
+- Published GTM container `GTM-T3B35NHW`, version 5, contains Google Ads/contact tags, but no GA4 tag. The website therefore loads the existing GTM container and the existing GA4 stream separately. No GTM publication made.
+- November 2026 GA4 report includes page views on the marketing domain and both PropertyStack booking hosts. No purchase event appears in that report; it is not proof that checkout conversions work. PropertyStack's public embed configuration contains the same GA4 and GTM IDs.
+- Analytics loads only for production builds served at `goldcoast-accom.com.au`. Custom `email_click`, `phone_click` and `booking_handoff` events record intent, never successful enquiries or completed bookings. Link query strings and email bodies are not copied into these custom event parameters. GA4 default collection settings still require review for any sensitive URL handling.
+
+Migration work: restore `/blog`, the business-trip article, `/services`, `/house-keeping`, `/airport-transfers-and-chauffuer`, `/nature-based-stays-on-the-gold-coast`, `/partner-program` and the human sitemap. Consolidate duplicate luxury and affiliate paths with permanent redirects. The old affiliate page contains placeholder commission/contact details; the replacement invites a direct enquiry without promising those terms. Current property fixtures remain unexposed. Unknown/test/property paths retain genuine 404 responses.
+
+Validation: production-mode Webpack build and TypeScript pass; targeted ESLint and whitespace checks pass. `python3 scripts/check-launch.py` passes for 23 native sitemap URLs, one H1 per page, canonical URLs, parseable JSON-LD, verification metadata, selected permanent redirects, 404s, production robots and noindex headers on Vercel hosts. Analytics loader/event checks passed in a JavaScript VM. These checks do not establish browser rendering, mobile checkout, live analytics receipt, accessibility or performance scores.
+
+Open launch requirements:
+1. DNS access: public nameservers are `ns51.domaincontrol.com` and `ns52.domaincontrol.com`; apex A records are `141.193.213.10` and `141.193.213.11`, and www CNAME is `wp.wpenginepowered.com`. Export the full current zone (including email-related TXT/CNAME/MX) before cutover. No MX was returned by this public lookup; do not infer that there is no email service. Vercel currently has only its default `.vercel.app` project domain. Domain access through the Vercel connector returned 403; no Vercel CLI is installed.
+2. Policy copy: rebuilt `/privacy`, `/terms` and `/booking-policies` remain drafts and noindex. Public PropertyStack `/terms` is published, but `/privacy` explicitly says it has not been published. Obtain approved privacy wording and use the actual booking terms before launch; do not silently promote the draft wording.
+3. Real phone checks: desktop browser attachment is blocked by the Codex network-policy/version error. Signed-in phone Home → Palm Beach → Browse all stays → a matching listing, plus date/guest entry and checkout handoff, remain unverified. No booking/payment or enquiry was submitted.
+4. PropertyStack: only the Palm Beach collection tag is verified. Other collections use actual team enquiry; no general inventory API/feed access has been established. Confirm the remaining generated embed URLs before enabling filtered lists.
+5. Analytics: verify GA4 Realtime/DebugView after release, route-change measurement, same-stream cross-domain linker and completed-booking event/transaction ID/revenue/currency handling with PropertyStack. A booking-link click is not a purchase. The legacy GTM form conversion fires on the old thank-you URL; the current email enquiry path never visits it and must not manufacture a successful-form event.
+6. Keep the old hosting available for rollback. Attach apex/www to the existing Vercel project, inspect its exact DNS requirements, verify HTTPS and canonical redirects, obtain final release approval and only then switch website records. Preserve all other zone records. Submit/check the new sitemap in the existing Search Console property after the domain serves the new site.
+
 ## Enquiries and booking
 
 The preview uses the existing public email address and phone number. The email button opens a prefilled draft and does not claim that an enquiry was sent. No web-form data is captured by this version. An actual web submission should only be re-enabled after the team approves the transport and recipient and verifies reply routing, errors, spam protection and receipt. Review the no-form path before cutover.
