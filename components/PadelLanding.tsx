@@ -24,12 +24,6 @@ const itinerary = [
   ["Day 6","Departure","Breakfast, check-out and an arranged transfer if required.","/wp-content/uploads/2026/02/Palm-Beach.webp"],
 ];
 
-const reviews = [
-  ["James M.","Sydney","The right mix of padel, coaching and good vibes. Everything felt easy from the moment we arrived."],
-  ["Sarah T.","Melbourne","Great courts, a brilliant group and enough downtime to actually enjoy the Gold Coast."],
-  ["David L.","Brisbane","It felt premium without being overdone. I’d happily book the next one."],
-];
-
 export default function PadelLanding(){
   return <main className="padel-page">
     <SiteHeader/>
@@ -67,7 +61,7 @@ export default function PadelLanding(){
       <div>{[[IconSparkles,"Local experts","We know the Gold Coast and its padel scene."],[IconHeart,"Premium, approachable","The right courts, coaches and homes—without the fuss."],[IconUsers,"Community focused","Meet like-minded players and build real connections."],[IconCar,"Handled for you","We take care of the moving parts so you can enjoy it."]].map(([Icon,title,copy])=><article key={String(title)}><Icon/><h3>{String(title)}</h3><p>{String(copy)}</p></article>)}</div>
     </section>
 
-    <section className="padel-reviews"><div className="padel-section-heading"><p className="eyebrow">What players say</p><h2>Real experiences.<br/>Unforgettable memories.</h2></div><div>{reviews.map(([name,place,quote])=><blockquote key={name}><span>★★★★★</span><p>“{quote}”</p><footer><strong>{name}</strong><small>{place}, Australia</small></footer></blockquote>)}</div></section>
+
 
     <section className="padel-enquire" id="enquire"><div><p className="script">Ready to join the next getaway?</p><h2>Tell us about your ideal trip.</h2><p>Dates can stay flexible. Share your group size, playing level and what matters most, and we’ll start shaping the options.</p></div><div><EnquiryForm subject="Gold Coast Padel Getaway"/></div></section>
     <SiteFooter/>
