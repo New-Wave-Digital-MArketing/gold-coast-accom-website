@@ -10,7 +10,7 @@ Existing production identities and contracts. These public client-side IDs are c
 - Implementation: components/PropertyListingsEmbed.tsx, lib/booking-collections.ts and approved direct links/redirects.
 - PMS supplies inventory, rates, availability, policies and confirmation. No general API/feed access is assumed.
 - Selected custom booking hostname awaits vendor activation/HTTPS verification; retain working hosted links.
-- Enquiries use mailto:info@abmgc.com.au and tel:+61400721439. They do not submit or deliver a web form.
+- The pending enquiry-form branch posts to `/api/enquiries` using the client's GHL sub-account token and ID in server-side Vercel Preview settings. Preview contact, tag, note, repeat enquiry, workflow execution and test alert receipt were verified on 4 December 2026; see [GHL enquiries](ghl-enquiries.md). Production currently uses email and telephone. Production variables, workflow publication and the site release remain pending.
 
 ## Measurement
 
