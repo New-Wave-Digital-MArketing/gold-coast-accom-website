@@ -58,9 +58,6 @@ export async function POST(request: NextRequest) {
     const result = await upsert.json();
     const contactId = result?.contact?.id;
     if (typeof contactId !== "string") throw new Error("GHL contact response missing id");
-    if (process.env.VERCEL_ENV === "preview") {
-      console.info("GCA preview upsert", { contactId, requestedLocationId: locationId, returnedLocationId: result?.contact?.locationId });
-    }
 
     const tags = await fetch(`${GHL_API}/contacts/${encodeURIComponent(contactId)}/tags`, {
       method: "POST", headers, cache: "no-store", signal: AbortSignal.timeout(10_000),
