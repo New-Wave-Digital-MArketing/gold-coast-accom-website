@@ -1,29 +1,46 @@
-# Gold Coast Accom Website
+# Gold Coast Accom website
 
-Frontend for the Gold Coast Accom direct-booking website, built with Next.js and prepared for Vercel.
+Live Next.js website at https://goldcoast-accom.com.au. PropertyStack supplies actual property inventory, availability, rates and bookings through hosted search and checkout.
 
-## Local development
+## Project links
 
-```bash
-npm install
+- Repository: https://github.com/New-Wave-Digital-MArketing/gold-coast-accom-website
+- Vercel: existing `gold-coast-accom-website` project, New Wave Digital Marketing team
+- Production branch: `main`; feature branches build review previews
+- [Handover](HANDOVER.md), [brief](docs/project-brief.md), [tasks](docs/task-list.md)
+- [Project records and storage](docs/project-index.md)
+- [Booking and measurement register](docs/integrations.md)
+
+This is the existing live project, not a new Cinajus/Smithkon staging pilot. Preserve production hosting and indexing.
+
+## Develop and validate
+
+Use Node.js 20.9+ and the committed npm lockfile.
+
+```sh
+npm ci
 npm run dev
-```
-
-Open `http://localhost:3000`.
-
-## Production build
-
-```bash
+npm run lint
 npm run build
-npm run start
 ```
 
-## Property data
+Development: http://localhost:3000. `npm run start` serves the production build. If sandbox restrictions prevent Turbopack's CSS worker binding a port, `npx next build --webpack` is the local alternative; do not change application code for this restriction.
 
-The frontend consumes a platform-neutral property contract in `lib/property-catalogue.ts`. The current catalogue contains presentation data. A future PropertyStack or PMS adapter should map API responses into this contract, leaving the page components unchanged.
+Use a feature branch and preview before merging. Main deploys to the existing production project. Preview builds suppress marketing tracking and use noindex controls.
 
-## Deployment
+## Source layout
 
-Connect this repository to a Vercel project. Pull requests and non-production branches generate preview deployments; the production branch is `main`.
+| Path | Purpose |
+| --- | --- |
+| `app/` | Native routes, metadata, sitemap and robots |
+| `components/` | Shared UI, booking, enquiry and analytics |
+| `lib/` | Page content, migration routes and verified collections |
+| `public/` | Publicly downloadable production assets |
+| `docs/` | Share-safe project/technical records and provenance |
+| `scripts/check-launch.py` | Existing local production HTTP checks, port 3011 |
 
-Git-connected deployments are managed automatically by Vercel.
+`lib/property-catalogue.ts` is not a live PMS API. Do not expose its fixtures as actual inventory. `PropertyListingsEmbed.tsx` and approved hosted links are the current integration.
+
+## Records and secrets
+
+The repository was public before transfer. Keep private research, internal client notes, DNS backups, support conversations and credentials outside published source. The agency workspace retains originals and operational evidence; see the project index. Never commit environment/authentication files or guest/payment records.
