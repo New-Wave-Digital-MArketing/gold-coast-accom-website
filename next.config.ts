@@ -57,6 +57,8 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/sitemap.rss", destination: "/sitemap.xml", permanent: true },
       { source: "/about-us", destination: "/about", permanent: true },
       { source: "/accomodation", destination: "/properties", permanent: true },
       { source: "/gold-coast-experiences", destination: "/experiences", permanent: true },

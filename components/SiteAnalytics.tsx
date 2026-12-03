@@ -1,7 +1,7 @@
 import Script from "next/script";
 import MetaPixel from "./MetaPixel";
 
-// Existing customer accounts, verified against GA4 and the published GTM v5.
+// Existing customer accounts, verified against GA4 and the published GTM container.
 // GTM contains Google Ads tags but no GA4 tag, so GA4 is loaded separately.
 export default function SiteAnalytics() {
   if (process.env.VERCEL_ENV !== "production") return null;

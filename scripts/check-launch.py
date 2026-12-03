@@ -43,6 +43,8 @@ for url in urls:
     rows.append({"path": path, "status": status, "canonical": canonical[0]})
 
 for source, destination in [
+    ("/sitemap_index.xml", "/sitemap.xml"),
+    ("/sitemap.rss", "/sitemap.xml"),
     ("/luxury-accommodation-gold-coast-2", "/luxury-accommodation-gold-coast"),
     ("/affliate-program", "/partner-program"),
     ("/about-us", "/about"),
