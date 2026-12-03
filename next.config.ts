@@ -19,6 +19,14 @@ export const productionIndexablePaths = [
   "/locations/broadbeach",
   "/locations/burleigh-heads",
   "/accommodation-near-gc-convention-centre",
+  "/blog",
+  "/ultimate-guide-for-goldcoast-business-trip",
+  "/house-keeping",
+  "/airport-transfers-and-chauffuer",
+  "/services",
+  "/nature-based-stays-on-the-gold-coast",
+  "/partner-program",
+  "/sitemap",
 ] as const;
 
 const production = process.env.VERCEL_ENV === "production";
@@ -36,6 +44,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/:path*",
+        has: [{ type: "host", value: ".*\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
         source: production ? productionNoindexPath : "/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
@@ -48,6 +61,23 @@ const nextConfig: NextConfig = {
       { source: "/accomodation", destination: "/properties", permanent: true },
       { source: "/gold-coast-experiences", destination: "/experiences", permanent: true },
       { source: "/local-experiences", destination: "/experiences", permanent: true },
+      { source: "/accomodation-old", destination: "/properties", permanent: true },
+      { source: "/luxury-accommodation-gold-coast-2", destination: "/luxury-accommodation-gold-coast", permanent: true },
+      { source: "/affliate-program", destination: "/partner-program", permanent: true },
+      { source: "/concierge/housekeeping", destination: "/house-keeping", permanent: true },
+      { source: "/concierge/gold-coast-surf-lessons", destination: "/concierge", permanent: true },
+      { source: "/hostaway-booking-page", destination: "/properties", permanent: true },
+      { source: "/hostaway-search-page", destination: "/properties", permanent: true },
+      {
+        source: "/featureslistings/beachfront-luxury",
+        destination: "https://book.psdirectbooking.com/sites/gold-coast-accommodations/properties/beachfront-luxury",
+        permanent: true,
+      },
+      {
+        source: "/featureslistings/elite-penthouse-escape",
+        destination: "https://book.psdirectbooking.com/sites/gold-coast-accommodations/properties/elite-penthouse-escape",
+        permanent: true,
+      },
       {
         source: "/panoramic-penthouse",
         destination: "https://book.psdirectbooking.com/sites/gold-coast-accommodations/properties/panoramic-penthouse-views",

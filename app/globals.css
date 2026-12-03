@@ -360,6 +360,9 @@ footer>div:not(.footer-brand):not(.footer-bottom) a { display:block; font-size:1
 .policy-layout article section { padding:0 0 35px; margin-bottom:35px; border-bottom:1px solid #dfe5e5; }
 .policy-layout article h2 { font-size:24px; margin-bottom:15px; }
 .policy-layout article p { color:var(--muted); line-height:1.9; font-size:12px; }
+.privacy-policy article p { font-size:16px; line-height:1.75; }
+.privacy-policy a { text-decoration:underline; text-underline-offset:3px; }
+.privacy-policy a:focus-visible { outline:3px solid var(--teal); outline-offset:4px; }
 .padel-page { background:#fff; }
 .padel-hero { min-height:700px; margin:0; padding:110px clamp(24px,7vw,110px) 82px; color:white; position:relative; display:flex; align-items:flex-end; justify-content:space-between; gap:40px; background:linear-gradient(90deg,rgba(22,81,110,.88) 0%,rgba(22,81,110,.55) 48%,rgba(22,81,110,.08) 82%),url("https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=2200&q=88") center/cover; }
 .padel-hero-copy { position:relative; z-index:1; max-width:700px; }
