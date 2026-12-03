@@ -24,5 +24,6 @@ Updated 4 December 2026. Internal assignments, research and detailed operational
 - [ ] Improve unique location content and authentic imagery through previews.
 - [ ] Confirm shared hub/resource destination and link it from project index.
 - [ ] Assess CMS/editor and enquiry delivery requirements.
+- [ ] Connect the native enquiry form to the client's GHL sub-account, verify contact/note/alert on preview, then release; see [GHL enquiries](ghl-enquiries.md).
 
 Transfer/deployment continuity evidence stays in workspace outputs and is summarised in HANDOVER. Do not copy private DNS/support/credential records here.
