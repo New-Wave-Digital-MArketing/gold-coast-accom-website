@@ -9,13 +9,13 @@ const services = [
   {title:"Brazilian BBQ",category:"Food & drink",Icon:IconMeat,copy:"A generous Brazilian-style barbecue prepared for your group at your stay.",image:"https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=82"},
   {title:"Private Catering",category:"Food & drink",Icon:IconToolsKitchen3,copy:"From relaxed family meals to celebration menus, tailored to your group.",image:"/wp-content/uploads/2024/10/finedine.png"},
   {title:"Beach Equipment Hire",category:"Hire & transport",Icon:IconSailboat,copy:"Umbrellas, chairs, games and practical beach gear ready when you arrive.",image:"/wp-content/uploads/2026/02/Palm-Beach.webp"},
-  {title:"E-Bike Hire",category:"Hire & transport",Icon:IconBike,copy:"Cruise the coastline with convenient delivery and collection options.",image:"https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=1000&q=82"},
+  {title:"E-Bike Hire",category:"Hire & transport",Icon:IconBike,copy:"Cruise the coastline with convenient delivery and collection options.",image:"/assets/concierge/e-bike-hire.webp"},
   {title:"Private Chauffeur",category:"Hire & transport",Icon:IconCar,copy:"Reliable private transfers for airport arrivals, dining and days out.",image:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1000&q=82"},
   {title:"Luxury Car Hire",category:"Hire & transport",Icon:IconCarSuv,copy:"Premium vehicles for special occasions, coastal drives or simply arriving well.",image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=82"},
   {title:"Private Surf Lessons",category:"Activities",Icon:IconSailboat,copy:"Friendly private coaching for first-timers, families and confident surfers.",image:"https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=1000&q=82"},
-  {title:"Baby Gear Hire",category:"Family & occasions",Icon:IconBabyCarriage,copy:"Baby seats, portacots and other essentials delivered before check-in.",image:"https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=1000&q=82"},
+  {title:"Baby Gear Hire",category:"Family & occasions",Icon:IconBabyCarriage,copy:"Cots, portacots and high chairs arranged for your family's stay.",image:"/assets/concierge/baby-equipment-hire.webp"},
   {title:"Private Massage",category:"Wellness",Icon:IconMassage,copy:"In-accommodation massage treatments to help you unwind and recharge.",image:"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=82"},
-  {title:"Birthday Decorations",category:"Family & occasions",Icon:IconBalloon,copy:"A thoughtful birthday setup waiting at your accommodation when you arrive.",image:"https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1000&q=82"},
+  {title:"Birthday Decorations",category:"Family & occasions",Icon:IconBalloon,copy:"A thoughtful birthday setup waiting at your accommodation when you arrive.",image:"/assets/concierge/birthday-balloons.webp"},
 ];
 
 const categories = ["All","Food & drink","Hire & transport","Activities","Family & occasions","Wellness"];
