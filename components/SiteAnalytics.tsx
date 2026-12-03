@@ -1,11 +1,12 @@
 import Script from "next/script";
+import MetaPixel from "./MetaPixel";
 
 // Existing customer accounts, verified against GA4 and the published GTM v5.
 // GTM contains Google Ads tags but no GA4 tag, so GA4 is loaded separately.
 export default function SiteAnalytics() {
   if (process.env.VERCEL_ENV !== "production") return null;
 
-  return <Script id="gca-analytics" strategy="afterInteractive">{`
+  return <><MetaPixel /><Script id="gca-analytics" strategy="afterInteractive">{`
     if (window.location.hostname === 'goldcoast-accom.com.au') {
       window.dataLayer = window.dataLayer || [];
       window.gtag = function(){window.dataLayer.push(arguments);};
@@ -26,7 +27,7 @@ export default function SiteAnalytics() {
         var url = new URL(link.href, window.location.href);
         var name = url.protocol === 'mailto:' ? 'email_click'
           : url.protocol === 'tel:' ? 'phone_click'
-          : (url.hostname === 'book.psdirectbooking.com' || url.hostname === 'gold-coast-accommodations.book.psdirectbooking.com') ? 'booking_handoff' : null;
+          : (url.hostname === 'book.psdirectbooking.com' || url.hostname === 'gold-coast-accommodations.book.psdirectbooking.com' || url.hostname === 'booking.goldcoast-accom.com.au') ? 'booking_handoff' : null;
         if (name) window.gtag('event', name, {
           page_path: window.location.pathname,
           link_domain: url.hostname,
@@ -34,5 +35,5 @@ export default function SiteAnalytics() {
         });
       });
     }
-  `}</Script>;
+  `}</Script></>;
 }
