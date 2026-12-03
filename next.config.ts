@@ -64,6 +64,20 @@ const nextConfig: NextConfig = {
       { source: "/accomodation-old", destination: "/properties", permanent: true },
       { source: "/luxury-accommodation-gold-coast-2", destination: "/luxury-accommodation-gold-coast", permanent: true },
       { source: "/affliate-program", destination: "/partner-program", permanent: true },
+      { source: "/concierge/housekeeping", destination: "/house-keeping", permanent: true },
+      { source: "/concierge/gold-coast-surf-lessons", destination: "/concierge", permanent: true },
+      { source: "/hostaway-booking-page", destination: "/properties", permanent: true },
+      { source: "/hostaway-search-page", destination: "/properties", permanent: true },
+      {
+        source: "/featureslistings/beachfront-luxury",
+        destination: "https://book.psdirectbooking.com/sites/gold-coast-accommodations/properties/beachfront-luxury",
+        permanent: true,
+      },
+      {
+        source: "/featureslistings/elite-penthouse-escape",
+        destination: "https://book.psdirectbooking.com/sites/gold-coast-accommodations/properties/elite-penthouse-escape",
+        permanent: true,
+      },
       {
         source: "/panoramic-penthouse",
         destination: "https://book.psdirectbooking.com/sites/gold-coast-accommodations/properties/panoramic-penthouse-views",

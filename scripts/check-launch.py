@@ -47,11 +47,15 @@ for source, destination in [
     ("/affliate-program", "/partner-program"),
     ("/about-us", "/about"),
     ("/accomodation-old", "/properties"),
+    ("/concierge/housekeeping", "/house-keeping"),
+    ("/hostaway-booking-page", "/properties"),
+    ("/featureslistings/beachfront-luxury", "https://book.psdirectbooking.com/sites/gold-coast-accommodations/properties/beachfront-luxury"),
+    ("/featureslistings/elite-penthouse-escape", "https://book.psdirectbooking.com/sites/gold-coast-accommodations/properties/elite-penthouse-escape"),
 ]:
     status, headers, _ = get(source)
     assert status == 308 and headers.get("location") == destination, (source, status, headers)
 
-for path in ["/nonexistent-page", "/properties/fake-property", "/featureslistings/beachfront-luxury"]:
+for path in ["/nonexistent-page", "/properties/fake-property"]:
     assert get(path)[0] == 404, path
 for path in ["/", "/blog", "/sitemap.xml"]:
     assert get(path, "example-preview.vercel.app")[1].get("x-robots-tag") == "noindex, nofollow", path
