@@ -70,6 +70,8 @@ const nextConfig: NextConfig = {
       { source: "/concierge/gold-coast-surf-lessons", destination: "/concierge", permanent: true },
       { source: "/hostaway-booking-page", destination: "/properties", permanent: true },
       { source: "/hostaway-search-page", destination: "/properties", permanent: true },
+      { source: "/experiences/retro-defender-adventure", destination: "/concierge", permanent: true },
+      { source: "/experiences/private-dining", destination: "/concierge", permanent: true },
       {
         source: "/featureslistings/beachfront-luxury",
         destination: "https://book.psdirectbooking.com/sites/gold-coast-accommodations/properties/beachfront-luxury",

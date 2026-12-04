@@ -27,9 +27,7 @@ const places = [
   {name: "Burleigh Heads", image: "/assets/burleigh-coast.jpg", href: "/locations/burleigh-heads", copy: "The headland. The village. The coast."},
 ];
 const experiences = [
-  {name: "Adventure drives", image: "/assets/adventure-drive.jpg", copy: "A different way to explore the coast."},
   {name: "Days on the water", image: "/assets/yacht-experience.png", copy: "Make a little room for the Broadwater."},
-  {name: "Private dining", image: "/assets/private-dining.png", copy: "Time together, around the table."},
 ];
 
 export default function HomePage() {
