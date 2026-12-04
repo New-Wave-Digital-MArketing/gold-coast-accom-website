@@ -4,7 +4,7 @@ const instagramTiles = [
   ["/wp-content/uploads/2024/09/48447-294141-0BIcAc3-IFhu0HJ2wRSbJT5ATfOCFxz18Ny-anB8AqU-66a45497c9b4d-1200x800.webp", "Panoramic Gold Coast accommodation"],
   ["/wp-content/uploads/2024/10/yacht.png", "Private yacht experience on the Gold Coast"],
   ["/wp-content/uploads/2026/01/48447-269118-eBvpx0MNeHOiclavT1y-KMaeg4xFOMKIYnOmkPADdjI-6639ea5885aef-1024x684.webp", "Coastal holiday home interior"],
-  ["/wp-content/uploads/2024/10/Defender-Pic-1.jpg", "Gold Coast adventure experience"],
+  ["/assets/broadbeach-coast.jpg", "Broadbeach coastline"],
   ["/wp-content/uploads/2026/02/Burleigh.jpg", "Burleigh Heads coastline"],
 ];
 
