@@ -9,7 +9,7 @@ export const bookingCollections = {
   burleighHeads: { tag: "Burleigh" as string | null },
   bilinga: { tag: "Bilinga" as string | null },
   luxury: { tag: "Luxury Properties" as string | null },
-  beachfront: { tag: null as string | null }, // "Beach Front" once properties carry the tag
+  beachfront: { tag: "Beach Front" as string | null },
   corporate: { tag: "Corporate" as string | null },
   conventionCentre: { tag: null as string | null },
 };
