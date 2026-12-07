@@ -12,7 +12,7 @@ Updated 4 December 2026. Use this file and current brief/tasks for present statu
 
 ## Operational contracts
 
-PropertyStack controls inventory, availability, rates and booking confirmation. Keep working hosted booking URLs until the custom booking domain is active over HTTPS. Only the Palm Beach collection tag is verified. Other collection pages use genuine team enquiry. Native fixtures are not live inventory. Current enquiries open email/telephone; there is no delivered web form or GHL integration.
+PropertyStack controls inventory, availability, rates and booking confirmation. Keep working hosted booking URLs until the custom booking domain is active over HTTPS. Only the Palm Beach collection tag is verified. Other collection pages use genuine team enquiry. Native fixtures are not live inventory. The enquiry form emails info@, izabel@ and admin@abmgc.com.au through Resend; GoHighLevel is not used. See docs/website-enquiries.md.
 
 Preserve the existing GA4, GTM, Ads action and Meta identities; see [integrations](docs/integrations.md). The Meta dataset's legacy Hostaway name does not mean it should be deleted. Real completed-booking receipt and paid attribution remain unverified. Clicks and payment attempts are not purchases.
 

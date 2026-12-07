@@ -24,6 +24,6 @@ Updated 4 December 2026. Internal assignments, research and detailed operational
 - [ ] Improve unique location content and authentic imagery through previews.
 - [ ] Confirm shared hub/resource destination and link it from project index.
 - [ ] Assess CMS/editor and enquiry delivery requirements.
-- [ ] Release the native enquiry form and GHL workflow after approval. Preview contact, tag, note, repeat submission and test alert were verified on 4 December 2026; Production variables and workflow publication remain pending. See [GHL enquiries](ghl-enquiries.md).
+- [ ] Verify `goldcoast-accom.com.au` in Resend (GoDaddy DNS), then test the enquiry form on a preview and confirm receipt at info@, izabel@ and admin@abmgc.com.au before release. GHL was removed on 7 December 2026; revoke the unused GHL preview variables and private integration token. See [Website enquiries](website-enquiries.md).
 
 Transfer/deployment continuity evidence stays in workspace outputs and is summarised in HANDOVER. Do not copy private DNS/support/credential records here.
