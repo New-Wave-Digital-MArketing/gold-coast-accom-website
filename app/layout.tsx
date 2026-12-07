@@ -2,6 +2,44 @@ import type { Metadata } from "next";
 import "./globals.css";
 import SiteAnalytics from "../components/SiteAnalytics";
 
+// Read the portal credential before analytics and keep it out of HTTP URLs.
+const markupReview = `
+(() => {
+  if (location.origin !== "https://goldcoast-accom.com.au") return;
+  const url = new URL(location.href);
+  const prefix = "#nw_review=";
+  const storageKey = "nwReviewCode";
+  let code;
+  try {
+    if (url.hash.startsWith(prefix)) {
+      code = url.hash.slice(prefix.length);
+      url.hash = "";
+      history.replaceState(history.state, "", url.href);
+      sessionStorage.removeItem(storageKey);
+      if (!/^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$/.test(code) || code.length > 4096) return;
+      sessionStorage.setItem(storageKey, code);
+    } else {
+      code = sessionStorage.getItem(storageKey);
+    }
+  } catch {
+    return;
+  }
+  if (!code) return;
+
+  const mount = () => {
+    const widget = document.createElement("script");
+    widget.src = "https://portal.newwavedigitalmarketing.com.au/api/website-feedback/widget";
+    widget.referrerPolicy = "no-referrer";
+    document.body.appendChild(widget);
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  } else {
+    mount();
+  }
+})();
+`;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://goldcoast-accom.com.au"),
   title: "Gold Coast Holiday Accommodation | Gold Coast Accom",
@@ -29,7 +67,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-AU">
-      <head>{process.env.NODE_ENV === "development" && <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async />}<link rel="preload" href="/assets/playlist-script.woff" as="font" type="font/woff" crossOrigin="anonymous" /></head>
+      <head><script dangerouslySetInnerHTML={{ __html: markupReview }} />{process.env.NODE_ENV === "development" && <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async />}<link rel="preload" href="/assets/playlist-script.woff" as="font" type="font/woff" crossOrigin="anonymous" /></head>
       <body>{children}<SiteAnalytics /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org", "@graph": [
           { "@type": "Organization", "@id": "https://goldcoast-accom.com.au/#organization", name: "Gold Coast Accom", url: "https://goldcoast-accom.com.au/", logo: "https://goldcoast-accom.com.au/assets/gca-logo-header.png", email: "info@abmgc.com.au", telephone: "+61400721439", sameAs: ["https://www.instagram.com/goldcoastaccom/"] },
