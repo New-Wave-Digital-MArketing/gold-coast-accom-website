@@ -2,7 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
-const GHL_API = "https://services.leadconnectorhq.com";
+const RESEND_API = "https://api.resend.com/emails";
+// Enquiry notifications. The sending domain must be verified in Resend.
+const ENQUIRY_FROM = process.env.ENQUIRY_FROM || "Gold Coast Accom Website <enquiries@goldcoast-accom.com.au>";
+const ENQUIRY_RECIPIENTS = ["info@abmgc.com.au", "izabel@abmgc.com.au", "admin@abmgc.com.au"];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function field(value: unknown, max: number) {
@@ -41,49 +44,43 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Check your enquiry details" }, { status: 400 });
   }
 
-  const token = process.env.GHL_LOCATION_TOKEN;
-  const locationId = process.env.GHL_LOCATION_ID;
-  if (!token || !locationId) {
-    console.error("GCA enquiry delivery is not configured");
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.error("GCA enquiry email is not configured");
     return NextResponse.json({ error: "Enquiry service unavailable" }, { status: 503 });
   }
 
-  const headers = { Authorization: `Bearer ${token}`, Version: "v3", "Content-Type": "application/json" };
+  const pageUrl = field(raw.pageUrl, 500);
+  const referrer = field(raw.referrer, 500);
+  let referringSite = "";
   try {
-    const upsert = await fetch(`${GHL_API}/contacts/upsert`, {
-      method: "POST", headers, cache: "no-store", signal: AbortSignal.timeout(10_000),
-      body: JSON.stringify({ locationId, name, email, phone, country: "AU" }),
-    });
-    if (!upsert.ok) throw new Error(`GHL contact upsert failed (${upsert.status})`);
-    const result = await upsert.json();
-    const contactId = result?.contact?.id;
-    if (typeof contactId !== "string") throw new Error("GHL contact response missing id");
+    const url = new URL(referrer);
+    if (url.protocol === "https:" || url.protocol === "http:") referringSite = url.origin;
+  } catch { /* Referrer is optional. */ }
+  const text = [
+    `New website enquiry: ${subject}`, "",
+    `Name: ${name}`, `Email: ${email}`, `Phone: ${phone}`,
+    guests && `Guests: ${guests}`, checkIn && `Check-in: ${checkIn}`, checkOut && `Check-out: ${checkOut}`, "",
+    "Message:", message, "",
+    pageUrl.startsWith("https://goldcoast-accom.com.au/") && `Page: ${pageUrl}`,
+    referringSite && `Referrer site: ${referringSite}`,
+    "Consent: Agreed to be contacted about this enquiry",
+    "", "Reply to this email to respond to the guest directly.",
+  ].filter(line => line !== false && line !== null && line !== undefined).join("\n");
 
-    const tags = await fetch(`${GHL_API}/contacts/${encodeURIComponent(contactId)}/tags`, {
-      method: "POST", headers, cache: "no-store", signal: AbortSignal.timeout(10_000),
-      body: JSON.stringify({ tags: ["source-gca-website"] }),
+  try {
+    const response = await fetch(RESEND_API, {
+      method: "POST", cache: "no-store", signal: AbortSignal.timeout(10_000),
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: ENQUIRY_FROM,
+        to: ENQUIRY_RECIPIENTS,
+        reply_to: email,
+        subject: `Website enquiry: ${subject} from ${name}`.replace(/[\r\n]+/g, " "),
+        text,
+      }),
     });
-    if (!tags.ok) throw new Error(`GHL contact tagging failed (${tags.status})`);
-
-    const pageUrl = field(raw.pageUrl, 500);
-    const referrer = field(raw.referrer, 500);
-    let referringSite = "";
-    try {
-      const url = new URL(referrer);
-      if (url.protocol === "https:" || url.protocol === "http:") referringSite = url.origin;
-    } catch { /* Referrer is optional. */ }
-    const noteBody = [
-      `Website enquiry: ${subject}`, `Message: ${message}`,
-      guests && `Guests: ${guests}`, checkIn && `Check-in: ${checkIn}`, checkOut && `Check-out: ${checkOut}`,
-      pageUrl.startsWith("https://goldcoast-accom.com.au/") && `Page: ${pageUrl}`,
-      referringSite && `Referrer site: ${referringSite}`,
-      "Consent: Agreed to contact about this enquiry",
-    ].filter(Boolean).join("\n");
-    const note = await fetch(`${GHL_API}/contacts/${encodeURIComponent(contactId)}/notes`, {
-      method: "POST", headers, cache: "no-store", signal: AbortSignal.timeout(10_000),
-      body: JSON.stringify({ body: noteBody }),
-    });
-    if (!note.ok) throw new Error(`GHL enquiry note failed (${note.status})`);
+    if (!response.ok) throw new Error(`Resend send failed (${response.status}): ${(await response.text()).slice(0, 300)}`);
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("GCA enquiry delivery failed", error);
