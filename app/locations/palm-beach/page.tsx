@@ -44,7 +44,7 @@ export default function PalmBeachPage() {
       <LandingHero title="Palm Beach accommodation." location="Palm Beach" description="A place by the water. Space to settle in. Find your stay on the southern Gold Coast." image="/assets/palm-beach-coast.webp" imageAlt="Palm Beach coastline on the Gold Coast" action="Explore the stays" />
       <section className="lp-section lp-stays" id="stays" aria-labelledby="stays-title">
         <div className="lp-section-heading"><h2 id="stays-title">Find your Palm Beach stay.</h2><p>Choose your dates. Make yourself at home.</p></div>
-        <PropertyListingsEmbed tag={bookingCollections.palmBeach.tag} location="Palm Beach" />
+        <PropertyListingsEmbed tag={bookingCollections.palmBeach.tag ?? undefined} location="Palm Beach" />
       </section>
       <section className="lp-section lp-information" aria-labelledby="location-title">
         <div className="lp-location-copy"><p className="lp-label">A little local knowledge</p><h2 id="location-title">Get to know Palm Beach.</h2><p>Between Tallebudgera Creek and Currumbin Creek, Palm Beach offers a long ocean beach and an easy base for the southern Gold Coast.</p><p>Make time for a beach walk, a coffee in the neighbourhood or an afternoon by the creek. Choose your pace.</p><div className="lp-related"><Link href="/locations/burleigh-heads">Burleigh Heads ↗</Link><Link href="/locations/broadbeach">Broadbeach ↗</Link><Link href="/locations">All locations ↗</Link></div></div>
