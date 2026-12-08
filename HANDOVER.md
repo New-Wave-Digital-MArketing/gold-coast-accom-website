@@ -12,7 +12,7 @@ Updated 4 December 2026. Use this file and current brief/tasks for present statu
 
 ## Operational contracts
 
-PropertyStack controls inventory, availability, rates and booking confirmation. Keep working hosted booking URLs until the custom booking domain is active over HTTPS. Only the Palm Beach collection tag is verified. Other collection pages use genuine team enquiry. Native fixtures are not live inventory. The enquiry form emails info@, izabel@ and admin@abmgc.com.au through Resend; GoHighLevel is not used. See docs/website-enquiries.md.
+PropertyStack controls inventory, availability, rates and booking confirmation. Booking links use https://booking.goldcoast-accom.com.au/. Only the Palm Beach collection tag is verified. Other collection pages use genuine team enquiry. Native fixtures are not live inventory. The enquiry form emails info@, izabel@ and admin@abmgc.com.au through Resend; GoHighLevel is not used. See docs/website-enquiries.md.
 
 Preserve the existing GA4, GTM, Ads action and Meta identities; see [integrations](docs/integrations.md). The Meta dataset's legacy Hostaway name does not mean it should be deleted. Real completed-booking receipt and paid attribution remain unverified. Clicks and payment attempts are not purchases.
 
@@ -23,7 +23,7 @@ Retain the approved coastal photographic/video homepage, Montserrat and sparse P
 ## Next work
 
 1. Resume owner-controlled genuine booking test when requested: verify value, AUD, reservation/transaction ID and deduplication separately in each platform.
-2. Confirm PropertyStack support activation/HTTPS before switching booking links.
+2. Booking links use https://booking.goldcoast-accom.com.au/. HTTPS on that host was confirmed before the switch.
 3. Map historical keywords to relevant existing pages, refreshing priority evidence and checking inventory before expansion.
 4. Improve unique local content and photography through previews; preserve useful URLs/redirects.
 5. Check physical iOS/Android journeys, additional PMS tags and future enquiry/CMS requirements.

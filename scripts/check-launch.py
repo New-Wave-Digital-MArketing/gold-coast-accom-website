@@ -51,8 +51,8 @@ for source, destination in [
     ("/accomodation-old", "/properties"),
     ("/concierge/housekeeping", "/house-keeping"),
     ("/hostaway-booking-page", "/properties"),
-    ("/featureslistings/beachfront-luxury", "https://book.psdirectbooking.com/sites/gold-coast-accommodations/properties/beachfront-luxury"),
-    ("/featureslistings/elite-penthouse-escape", "https://book.psdirectbooking.com/sites/gold-coast-accommodations/properties/elite-penthouse-escape"),
+    ("/featureslistings/beachfront-luxury", "https://booking.goldcoast-accom.com.au/properties/beachfront-luxury"),
+    ("/featureslistings/elite-penthouse-escape", "https://booking.goldcoast-accom.com.au/properties/elite-penthouse-escape"),
 ]:
     status, headers, _ = get(source)
     assert status == 308 and headers.get("location") == destination, (source, status, headers)
