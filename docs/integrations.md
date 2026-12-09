@@ -4,12 +4,14 @@ Existing production identities and contracts. These public client-side IDs are c
 
 ## PropertyStack
 
-- Site: https://book.psdirectbooking.com/sites/gold-coast-accommodations
-- Search: https://gold-coast-accommodations.book.psdirectbooking.com/embed/gold-coast-accommodations/properties
+- Site: https://booking.goldcoast-accom.com.au/
+- Search: https://booking.goldcoast-accom.com.au/embed/gold-coast-accommodations/properties
+- All stays: https://booking.goldcoast-accom.com.au/properties
+- Guest terms: https://booking.goldcoast-accom.com.au/terms
 - Verified tag: palm beach.
 - Implementation: components/PropertyListingsEmbed.tsx, lib/booking-collections.ts and approved direct links/redirects.
 - PMS supplies inventory, rates, availability, policies and confirmation. No general API/feed access is assumed.
-- Selected custom booking hostname awaits vendor activation/HTTPS verification; retain working hosted links.
+- Direct booking hostname https://booking.goldcoast-accom.com.au/ is live over HTTPS. Listing, search, terms and legacy property redirects use confirmed paths on that host.
 - The enquiry form posts to `/api/enquiries`, which emails info@, izabel@ and admin@abmgc.com.au through Resend (reply-to set to the guest). GoHighLevel is no longer used. See [Website enquiries](website-enquiries.md).
 
 ## Measurement
