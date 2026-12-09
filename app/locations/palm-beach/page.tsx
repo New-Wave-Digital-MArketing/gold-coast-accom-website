@@ -5,6 +5,7 @@ import LandingFooter from "../../../components/LandingFooter";
 import LandingHero from "../../../components/LandingHero";
 import PropertyListingsEmbed from "../../../components/PropertyListingsEmbed";
 import MediaFeatureSection from "../../../components/MediaFeatureSection";
+import InstagramFeed from "../../../components/InstagramFeed";
 import { bookingCollections } from "../../../lib/booking-collections";
 import { pageMedia } from "../../../lib/media";
 import "../../../components/landing-page.css";
@@ -48,11 +49,12 @@ export default function PalmBeachPage() {
         <div className="lp-section-heading"><h2 id="stays-title">Find your Palm Beach stay.</h2><p>Choose your dates. Make yourself at home.</p></div>
         <PropertyListingsEmbed tag={bookingCollections.palmBeach.tag ?? undefined} location="Palm Beach" />
       </section>
-      <MediaFeatureSection feature={pageMedia["/locations/palm-beach"]} />
+      <MediaFeatureSection feature={pageMedia["/locations/palm-beach"]} id="palm-beach-video" />
       <section className="lp-section lp-information" aria-labelledby="location-title">
         <div className="lp-location-copy"><p className="lp-label">A little local knowledge</p><h2 id="location-title">Get to know Palm Beach.</h2><p>Between Tallebudgera Creek and Currumbin Creek, Palm Beach offers a long ocean beach and an easy base for the southern Gold Coast.</p><p>Make time for a beach walk, a coffee in the neighbourhood or an afternoon by the creek. Choose your pace.</p><div className="lp-related"><Link href="/locations/burleigh-heads">Burleigh Heads ↗</Link><Link href="/locations/broadbeach">Broadbeach ↗</Link><Link href="/locations">All locations ↗</Link></div></div>
         <div className="lp-faqs" aria-label="Questions about Palm Beach stays">{faqs.map(({ question, answer }) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div>
       </section>
+      <InstagramFeed />
     </main>
     <LandingFooter />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c") }} />

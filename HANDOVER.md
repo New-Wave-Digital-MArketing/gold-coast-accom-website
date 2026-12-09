@@ -20,6 +20,35 @@ Preserve the existing GA4, GTM, Ads action and Meta identities; see [integration
 
 Retain the approved coastal photographic/video homepage, Montserrat and sparse Playlist Script accents. The minimal white redesign was rejected. Brand-board sample prices/ratings/guarantees are examples, not facts. Concierge service imagery includes two illustrative generated scenes; see [provenance](docs/concierge-image-sources.md).
 
+## Media
+
+Video sections stay hidden until `pageMedia` in `lib/media.ts` has an entry. The Instagram feed stays hidden until `INSTAGRAM_ACCESS_TOKEN` is set. PropertyStack remains the source for stays, rates and bookings.
+
+Hosted video (`kind: "file"`):
+
+- H.264 MP4, 5 MB or less.
+- Poster is WebP, under 100 KB. `npm run dev` and `npm run build` run `scripts/check-hosted-media.ts` first and stop when a local poster or video is over the limit, or when a poster is not WebP.
+- The poster is not requested until the video frame is in view, so it does not compete with the hero.
+- Footage with spoken words sets `speech: true` and a WebVTT captions file. Silent or music-only footage can omit captions.
+- Instagram reel entries require a poster (same WebP budget). The playing embed is taller than 9:16 so Instagram's header and caption are not cropped. The reel facade shows the title as well as "Play Reel".
+- Pass a unique `id` to each `MediaFeatureSection`. The feed renders inside `<main>` on landing pages.
+
+Instagram token:
+
+This project has no Blob, KV or Edge Config store, so a refreshed token cannot be saved by the site. A daily Vercel cron, `GET /api/cron/instagram-token` at 16:00 UTC, reads `INSTAGRAM_TOKEN_EXPIRES_AT` and writes a warning to the Vercel logs when the date is missing, invalid, or inside 14 days. After expiry it logs an error. The feed still renders nothing for visitors when Instagram fails. Failures log the HTTP status and the error type or code, never the token.
+
+Media reads send the token as `Authorization: Bearer`. Meta's published refresh sample still puts `access_token` in the query string. Prefer the bearer header for the refresh as well, with `grant_type=ig_refresh_token` in the query. If Meta rejects the header, use the query form only from a private terminal. Do not copy that URL into chat, tickets or git.
+
+Manual refresh, while the token is still valid and at least 24 hours old:
+
+1. `GET https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token` with header `Authorization: Bearer` and the current token.
+2. The JSON returns a new `access_token` and `expires_in` (seconds, about 60 days). Do not paste the token into the repository, a log or chat.
+3. In the Vercel project set `INSTAGRAM_ACCESS_TOKEN` to the new token and `INSTAGRAM_TOKEN_EXPIRES_AT` to the new expiry as a UTC ISO date, for example `2026-03-01T00:00:00Z`.
+4. Set `CRON_SECRET` to a long random string. Vercel sends it as `Authorization: Bearer` on the cron request. The route rejects calls without that header.
+5. Redeploy so the new values are picked up. Confirm the feed on a Preview deployment before copying the same values to Production.
+
+Real-token checks wait until that Preview token is in place.
+
 ## Next work
 
 1. Resume owner-controlled genuine booking test when requested: verify value, AUD, reservation/transaction ID and deduplication separately in each platform.

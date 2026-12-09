@@ -17,6 +17,7 @@ Updated 4 December 2026. Internal assignments, research and detailed operational
 - [ ] Confirm custom booking-domain activation/HTTPS before switching vendor links.
 - [ ] Verify extra inventory tags before enabling filtered collections.
 - [ ] Physical iOS/Android booking/enquiry checks.
+- [ ] Before the Instagram feed goes live, set `INSTAGRAM_ACCESS_TOKEN`, `INSTAGRAM_TOKEN_EXPIRES_AT` and `CRON_SECRET` on Preview, confirm the feed with the real token, then copy those values to Production. Refresh steps are in HANDOVER. Do not commit the token.
 
 ## Content and ongoing work
 

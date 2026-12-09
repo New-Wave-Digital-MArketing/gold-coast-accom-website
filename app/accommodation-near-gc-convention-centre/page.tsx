@@ -4,6 +4,7 @@ import SiteHeader from "../../components/SiteHeader";
 import LandingFooter from "../../components/LandingFooter";
 import LandingHero from "../../components/LandingHero";
 import PropertyListingsEmbed from "../../components/PropertyListingsEmbed";
+import InstagramFeed from "../../components/InstagramFeed";
 import { bookingCollections } from "../../lib/booking-collections";
 import "../../components/landing-page.css";
 
@@ -52,6 +53,7 @@ export default function ConventionCentrePage() {
         <div className="lp-location-copy"><p className="lp-label">Before your event</p><h2 id="venue-title">A base in Broadbeach.</h2><p>GCCEC is at 2684–2690 Gold Coast Highway, Broadbeach. Broadbeach North tram station is across the road from the venue’s main entrance.</p><p>Check the exact route from your chosen property and your event’s arrival instructions. Our team can help you compare the options.</p><div className="lp-related"><a href="https://www.gccec.com.au/contact/" target="_blank" rel="noopener noreferrer">Official venue information ↗<span className="pb-sr-only"> (opens in a new tab)</span></a><Link href="/locations/broadbeach">Explore Broadbeach ↗</Link></div></div>
         <div className="lp-faqs" aria-label="Questions about Convention Centre stays">{faqs.map(({ question, answer }) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div>
       </section>
+      <InstagramFeed />
     </main>
     <LandingFooter />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c") }} />

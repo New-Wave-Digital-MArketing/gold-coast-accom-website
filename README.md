@@ -21,6 +21,7 @@ Use Node.js 20.9+ and the committed npm lockfile.
 npm ci
 npm run dev
 npm run lint
+npm test
 npm run build
 ```
 
