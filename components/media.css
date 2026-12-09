@@ -6,6 +6,12 @@
 .gv-landscape{aspect-ratio:16/9}
 .gv-portrait{aspect-ratio:9/16;max-height:720px}
 .gv-media{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;background:#000}
+.gv-media.gv-await-poster{background:transparent}
+/* Instagram's reel embed is the 9:16 picture plus a header and caption. A 9:16
+   overflow:hidden frame crops those. Size the playing iframe from the column width. */
+.gv-frame.gv-reel-embed{aspect-ratio:auto;max-height:none;height:auto;overflow:visible;container-type:inline-size;background:transparent}
+.gv-reel-embed>.gv-media{position:relative;inset:auto;display:block;width:100%;height:calc(100cqw * 16 / 9 + 220px)}
+.gv-reel-title{position:absolute;left:16px;right:16px;bottom:48px;text-align:center;font-size:13px;line-height:1.35;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .gv-facade{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:linear-gradient(160deg,#d9e4e3,#9fb6b8)}
 .gv-facade img{width:100%;height:100%;object-fit:cover;display:block}
 .gv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.92);color:#2f3a3c;display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:4px;box-shadow:0 6px 24px rgba(22,51,68,.18);transition:transform .2s}

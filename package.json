@@ -6,16 +6,20 @@
     "node": ">=20.9.0"
   },
   "scripts": {
+    "predev": "node --experimental-strip-types scripts/check-hosted-media.ts",
     "dev": "next dev",
+    "prebuild": "node --experimental-strip-types scripts/check-hosted-media.ts",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint . --ignore-pattern .next"
+    "lint": "eslint . --ignore-pattern .next",
+    "test": "node --experimental-strip-types --test lib/instagram-api.test.ts lib/hosted-media-budget.test.ts"
   },
   "dependencies": {
     "@tabler/icons-react": "^3.34.1",
     "next": "16.2.6",
     "react": "19.2.6",
-    "react-dom": "19.2.6"
+    "react-dom": "19.2.6",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.2.1",

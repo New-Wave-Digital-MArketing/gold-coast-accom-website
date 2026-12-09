@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { VideoSource } from "../lib/media";
 
 type Gtag = (...args: unknown[]) => void;
@@ -12,13 +12,42 @@ function trackStart(video: VideoSource) {
 
 // Third-party players (YouTube, Instagram) load only after the guest presses play,
 // so they add nothing to page weight or tracking until then.
+// A hosted poster is omitted from the first render and attached only once the
+// frame intersects the viewport. The poster attribute otherwise downloads immediately,
+// even with preload="none", and was competing with LCP on pages where the video
+// sits below the booking embed.
 export default function VideoEmbed({ video }: { video: VideoSource }) {
   const [active, setActive] = useState(false);
+  const frameRef = useRef<HTMLDivElement>(null);
   const start = () => { setActive(true); trackStart(video); };
 
+  useEffect(() => {
+    if (video.kind !== "file") return;
+    const frame = frameRef.current;
+    const media = frame?.querySelector("video");
+    if (!frame || !(media instanceof HTMLVideoElement)) return;
+    const poster = video.poster;
+    const show = () => {
+      media.poster = poster;
+      media.classList.remove("gv-await-poster");
+    };
+    if (typeof IntersectionObserver === "undefined") {
+      show();
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        show();
+        observer.disconnect();
+      }
+    });
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, [video]);
+
   if (video.kind === "file") {
-    return <div className="gv-frame gv-landscape">
-      <video className="gv-media" controls playsInline preload="none" poster={video.poster} onPlay={() => { if (!active) start(); }}>
+    return <div className="gv-frame gv-landscape" ref={frameRef}>
+      <video className="gv-media gv-await-poster" controls playsInline preload="none" aria-label={video.title} onPlay={() => { if (!active) start(); }}>
         <source src={video.src} type="video/mp4" />
         {video.captions && <track kind="captions" src={video.captions} srcLang="en" label="English" default />}
       </video>
@@ -38,12 +67,13 @@ export default function VideoEmbed({ video }: { video: VideoSource }) {
 
   const permalink = `https://www.instagram.com/reel/${encodeURIComponent(video.shortcode)}/`;
   return <div className="gv-reel">
-    <div className="gv-frame gv-portrait">
+    <div className={`gv-frame gv-portrait${active ? " gv-reel-embed" : ""}`}>
       {active
         ? <iframe className="gv-media" src={`${permalink}embed/`} title={video.title} allow="autoplay; encrypted-media; picture-in-picture" loading="lazy" />
-        : <button className="gv-facade gv-facade-reel" type="button" onClick={start} aria-label={`Play Instagram Reel: ${video.title}`}>
-            {video.poster && <img src={video.poster} alt="" loading="lazy" decoding="async" />}
+        : <button className="gv-facade gv-facade-reel" type="button" onClick={start} aria-label={`Play Reel: ${video.title}`}>
+            <img src={video.poster} alt="" loading="lazy" decoding="async" />
             <span className="gv-play" aria-hidden="true">▶</span>
+            <span className="gv-reel-title">{video.title}</span>
             <span className="gv-reel-label">Play Reel</span>
           </button>}
     </div>

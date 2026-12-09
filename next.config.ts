@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { instagramImageRemotePatterns } from "./lib/instagram-api";
 
 export const canonicalSiteUrl = "https://goldcoast-accom.com.au";
 
@@ -41,6 +42,10 @@ const productionNoindexPath =
   `/:path((?!(?:${indexablePattern}|robots\\.txt|sitemap\\.xml|favicon\\.svg)/?$|(?:_next|assets|wp-content/uploads)/).+)`;
 
 const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: instagramImageRemotePatterns,
+  },
+
   async headers() {
     return [
       {

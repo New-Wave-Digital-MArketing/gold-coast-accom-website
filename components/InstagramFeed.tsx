@@ -1,46 +1,27 @@
+import "server-only";
+import Image from "next/image";
+import { fetchInstagramPosts } from "../lib/instagram-api";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "../lib/media";
 import "./media.css";
-
-type InstagramPost = {
-  id: string;
-  caption?: string;
-  media_type: "IMAGE" | "VIDEO" | "CAROUSEL_ALBUM";
-  media_url?: string;
-  thumbnail_url?: string;
-  permalink: string;
-};
-
-const POSTS = 6;
-
-// Posts come from the Instagram API on the server, cached for an hour, so guests
-// download plain lazy-loaded images and no Instagram scripts.
-// Needs INSTAGRAM_ACCESS_TOKEN (long-lived token for the @goldcoastaccom professional
-// account, refreshed before it expires about every 60 days). Without a token, or if
-// Instagram fails, the section is left out and the page renders normally.
-async function getPosts(): Promise<InstagramPost[]> {
-  const token = process.env.INSTAGRAM_ACCESS_TOKEN;
-  if (!token) return [];
-  try {
-    const url = new URL("https://graph.instagram.com/me/media");
-    url.searchParams.set("fields", "id,caption,media_type,media_url,thumbnail_url,permalink");
-    url.searchParams.set("limit", String(POSTS * 2));
-    url.searchParams.set("access_token", token);
-    const response = await fetch(url, { next: { revalidate: 3600, tags: ["instagram"] } });
-    if (!response.ok) return [];
-    const { data } = (await response.json()) as { data?: InstagramPost[] };
-    return (data ?? []).filter(post => post.permalink && (post.thumbnail_url || post.media_url)).slice(0, POSTS);
-  } catch {
-    return [];
-  }
-}
 
 const altText = (caption?: string) => {
   const text = caption?.split("\n")[0].replace(/#\S+/g, "").trim();
   return text ? `Instagram post: ${text.slice(0, 120)}` : "Gold Coast Accom Instagram post";
 };
 
+// The grid is 3 columns under 820px (about 106px at 375px) and 6 columns above
+// (about 220px in the landing container). width and height stay 400 so the square
+// tile does not shift. next/image asks the optimizer for the displayed size.
+const TILE_SIZES = "(max-width: 820px) 33vw, 220px";
+
+// Posts come from the Instagram API on the server, cached for an hour, so guests
+// download resized images and no Instagram scripts. Needs INSTAGRAM_ACCESS_TOKEN
+// (long-lived token for the @goldcoastaccom professional account, about 60 days).
+// Without a token, or if Instagram fails, the section is left out.
 export default async function InstagramFeed() {
-  const posts = await getPosts();
+  const token = process.env.INSTAGRAM_ACCESS_TOKEN;
+  if (!token) return null;
+  const posts = await fetchInstagramPosts(token);
   if (posts.length === 0) return null;
   return <section className="lp-section ig-feed" aria-labelledby="instagram-title">
     <div className="ig-feed-heading">
@@ -50,8 +31,8 @@ export default async function InstagramFeed() {
     <ul className="ig-feed-grid">
       {posts.map(post => <li key={post.id}>
         <a href={post.permalink} target="_blank" rel="noopener noreferrer">
-          <img src={post.media_type === "VIDEO" ? post.thumbnail_url ?? post.media_url : post.media_url} alt={altText(post.caption)} loading="lazy" decoding="async" width="400" height="400" />
-          {post.media_type === "VIDEO" && <span className="ig-feed-badge" aria-hidden="true">▶</span>}
+          <Image src={post.src} alt={altText(post.caption)} width={400} height={400} sizes={TILE_SIZES} />
+          {post.mediaType === "VIDEO" && <span className="ig-feed-badge" aria-hidden="true">▶</span>}
           <span className="pb-sr-only"> (opens Instagram in a new tab)</span>
         </a>
       </li>)}
