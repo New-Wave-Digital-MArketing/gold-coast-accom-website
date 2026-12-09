@@ -6,7 +6,7 @@ The contact page and individual experience pages use the native enquiry form. Th
 - izabel@abmgc.com.au
 - admin@abmgc.com.au
 
-The email is sent from `enquiries@goldcoast-accom.com.au` with **reply-to set to the guest**, so staff reply directly from their inbox. The form shows success only after Resend accepts the email. On failure the guest is told to email info@abmgc.com.au.
+The email is sent from `enquiries@goldcoast-accom.com.au` with **reply-to set to the guest**, so staff reply directly from their inbox. The form shows success only after Resend accepts the email. On failure the guest is told to email admin@abmgc.com.au.
 
 Recipients live in `ENQUIRY_RECIPIENTS` in `app/api/enquiries/route.ts`. `ENQUIRY_FROM` can override the sender address.
 
