@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   cronAuthorized,
   describeInstagramToken,
+  instagramCronMissingConfig,
   fetchInstagramPosts,
   INSTAGRAM_TOKEN_WARNING_DAYS,
   instagramImageRemotePatterns,
@@ -128,6 +129,18 @@ test("token warning stays inside 14 days and never needs the token", () => {
     assert.equal((report.message ?? "").includes(TOKEN), false);
     assert.equal((report.message ?? "").includes("access_token"), false);
   }
+});
+
+test("missing cron settings are logged by name and not by value", () => {
+  const secret = "not-a-real-secret";
+  const missing = instagramCronMissingConfig({ cronSecret: "", expiresAt: "  " });
+  assert.equal(missing.length, 2);
+  assert.match(missing[0], /CRON_SECRET is not set/);
+  assert.match(missing[1], /INSTAGRAM_TOKEN_EXPIRES_AT is not set/);
+  const expiryOnly = instagramCronMissingConfig({ cronSecret: secret, expiresAt: undefined });
+  assert.equal(expiryOnly.length, 1);
+  assert.equal(expiryOnly[0].includes(secret), false);
+  assert.deepEqual(instagramCronMissingConfig({ cronSecret: secret, expiresAt: "2026-08-01T00:00:00Z" }), []);
 });
 
 test("cron authorization compares the bearer secret", () => {

@@ -35,7 +35,7 @@ Hosted video (`kind: "file"`):
 
 Instagram token:
 
-This project has no Blob, KV or Edge Config store, so a refreshed token cannot be saved by the site. A daily Vercel cron, `GET /api/cron/instagram-token` at 16:00 UTC, reads `INSTAGRAM_TOKEN_EXPIRES_AT` and writes a warning to the Vercel logs when the date is missing, invalid, or inside 14 days. After expiry it logs an error. The feed still renders nothing for visitors when Instagram fails. Failures log the HTTP status and the error type or code, never the token.
+This project has no Blob, KV or Edge Config store, so a refreshed token cannot be saved by the site. A daily Vercel cron, `GET /api/cron/instagram-token` at 16:00 UTC, reads `INSTAGRAM_TOKEN_EXPIRES_AT` and writes an error to the Vercel logs when that date or `CRON_SECRET` is missing. It warns when the date is inside 14 days, and logs an error when the date is invalid or past. The route still returns 401 without `CRON_SECRET`. Logs name the missing setting and never include the secret or the token. The feed still renders nothing for visitors when Instagram fails. Failures log the HTTP status and the error type or code, never the token.
 
 Media reads send the token as `Authorization: Bearer`. Meta's published refresh sample still puts `access_token` in the query string. Prefer the bearer header for the refresh as well, with `grant_type=ig_refresh_token` in the query. If Meta rejects the header, use the query form only from a private terminal. Do not copy that URL into chat, tickets or git.
 

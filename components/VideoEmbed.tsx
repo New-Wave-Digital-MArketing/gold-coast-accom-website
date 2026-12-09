@@ -19,7 +19,13 @@ function trackStart(video: VideoSource) {
 export default function VideoEmbed({ video }: { video: VideoSource }) {
   const [active, setActive] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
+  const embedRef = useRef<HTMLIFrameElement>(null);
   const start = () => { setActive(true); trackStart(video); };
+
+  useEffect(() => {
+    if (!active || video.kind === "file") return;
+    embedRef.current?.focus();
+  }, [active, video]);
 
   useEffect(() => {
     if (video.kind !== "file") return;
@@ -57,7 +63,7 @@ export default function VideoEmbed({ video }: { video: VideoSource }) {
   if (video.kind === "youtube") {
     return <div className="gv-frame gv-landscape">
       {active
-        ? <iframe className="gv-media" src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}?autoplay=1&rel=0`} title={video.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+        ? <iframe ref={embedRef} className="gv-media" src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}?autoplay=1&rel=0`} title={video.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen tabIndex={-1} />
         : <button className="gv-facade" type="button" onClick={start} aria-label={`Play video: ${video.title}`}>
             <img src={`https://i.ytimg.com/vi/${encodeURIComponent(video.id)}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
             <span className="gv-play" aria-hidden="true">▶</span>
@@ -69,8 +75,8 @@ export default function VideoEmbed({ video }: { video: VideoSource }) {
   return <div className="gv-reel">
     <div className={`gv-frame gv-portrait${active ? " gv-reel-embed" : ""}`}>
       {active
-        ? <iframe className="gv-media" src={`${permalink}embed/`} title={video.title} allow="autoplay; encrypted-media; picture-in-picture" loading="lazy" />
-        : <button className="gv-facade gv-facade-reel" type="button" onClick={start} aria-label={`Play Reel: ${video.title}`}>
+        ? <iframe ref={embedRef} className="gv-media" src={`${permalink}embed/`} title={video.title} allow="autoplay; encrypted-media; picture-in-picture" loading="lazy" tabIndex={-1} />
+        : <button className="gv-facade gv-facade-reel" type="button" onClick={start}>
             <img src={video.poster} alt="" loading="lazy" decoding="async" />
             <span className="gv-play" aria-hidden="true">▶</span>
             <span className="gv-reel-title">{video.title}</span>

@@ -18,13 +18,13 @@
 .gv-facade:hover .gv-play,.gv-facade:focus-visible .gv-play{transform:translate(-50%,-50%) scale(1.06)}
 .gv-facade:focus-visible{outline:2px solid #66858e;outline-offset:4px}
 .gv-reel-label{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:11px;letter-spacing:.04em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
-.gv-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:11px;color:#687b80;text-decoration:underline;text-underline-offset:4px}
+.gv-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:11px;color:#5c6e73;text-decoration:underline;text-underline-offset:4px}
 
 /* Instagram feed */
 .ig-feed{position:relative}
 .ig-feed:before{content:"";position:absolute;left:56px;right:56px;top:0;border-top:1px solid #eceeeb}
 .ig-feed-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}
-.ig-feed-heading>a{font-size:11px;color:#687b80;min-height:44px;display:inline-flex;align-items:center}
+.ig-feed-heading>a{font-size:11px;color:#5c6e73;min-height:44px;display:inline-flex;align-items:center}
 .ig-feed-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .ig-feed-grid a{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:2px;background:#eef1f0}
 .ig-feed-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}

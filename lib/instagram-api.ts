@@ -161,6 +161,18 @@ export function describeInstagramToken(expiresAt: string | undefined, now: Date)
   return { level: "ok" };
 }
 
+// Names the missing settings. The messages never include the secret or the token.
+export function instagramCronMissingConfig(env: { cronSecret?: string; expiresAt?: string }): string[] {
+  const messages: string[] = [];
+  if (!env.cronSecret?.trim()) {
+    messages.push("Instagram token cron: CRON_SECRET is not set. The daily check returns 401 until it is set in Vercel. See HANDOVER.md.");
+  }
+  if (!env.expiresAt?.trim()) {
+    messages.push("Instagram token cron: INSTAGRAM_TOKEN_EXPIRES_AT is not set. The daily check cannot warn before the 60-day token lapses. See HANDOVER.md.");
+  }
+  return messages;
+}
+
 export function cronAuthorized(authorization: string | null, secret: string | undefined): boolean {
   if (!secret || !authorization) return false;
   const expected = `Bearer ${secret}`;
