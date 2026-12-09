@@ -57,6 +57,10 @@ for source, destination in [
     status, headers, _ = get(source)
     assert status == 308 and headers.get("location") == destination, (source, status, headers)
 
+for source, destination in [("/services", "/"), ("/services/", "/"), ("/about/", "/about")]:
+    status, headers, _ = get(source)
+    assert status == 308 and headers.get("location") == destination, (source, status, headers)
+
 for path in ["/nonexistent-page", "/properties/fake-property"]:
     assert get(path)[0] == 404, path
 for path in ["/", "/blog", "/sitemap.xml"]:

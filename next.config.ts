@@ -23,7 +23,6 @@ export const productionIndexablePaths = [
   "/ultimate-guide-for-goldcoast-business-trip",
   "/house-keeping",
   "/airport-transfers-and-chauffuer",
-  "/services",
   "/nature-based-stays-on-the-gold-coast",
   "/partner-program",
   "/sitemap",
@@ -41,6 +40,13 @@ const productionNoindexPath =
   `/:path((?!(?:${indexablePattern}|robots\\.txt|sitemap\\.xml|favicon\\.svg)/?$|(?:_next|assets|wp-content/uploads)/).+)`;
 
 const nextConfig: NextConfig = {
+  // Next inserts its trailing-slash redirect ahead of these rules, so
+  // /services/ would 308 to /services and only then to /. Skipping that
+  // built-in lets the /services rule match both forms in one hop. The
+  // catch-all at the end keeps every other trailing-slash URL stripping
+  // straight to its path without a slash.
+  skipTrailingSlashRedirect: true,
+
   async headers() {
     return [
       {
@@ -92,6 +98,8 @@ const nextConfig: NextConfig = {
         destination: "https://book.psdirectbooking.com/sites/gold-coast-accommodations/properties/panoramic-penthouse-views",
         permanent: true,
       },
+      { source: "/services", destination: "/", permanent: true },
+      { source: "/:path+/", destination: "/:path+", permanent: true },
     ];
   },
 };
