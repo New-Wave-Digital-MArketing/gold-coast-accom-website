@@ -8,6 +8,8 @@ The contact page and individual experience pages use the native enquiry form. Th
 
 The email is sent from `enquiries@goldcoast-accom.com.au` with **reply-to set to the guest**, so staff reply directly from their inbox. The form shows success only after Resend accepts the email. On failure the guest is told to email info@abmgc.com.au.
 
+The thank-you message replaces the form. On the contact page the card stays as tall as the introduction beside it, so the message is centred in that card instead of sitting at the top of an empty box. The message is then scrolled into view, if it is not already, and focused. The scroll is instant when the guest prefers reduced motion. The same behaviour is used for the concierge, experience and padel enquiry forms. Spam protection is still only the honeypot field plus the request-origin check.
+
 Recipients live in `ENQUIRY_RECIPIENTS` in `app/api/enquiries/route.ts`. `ENQUIRY_FROM` can override the sender address.
 
 ## Configuration
@@ -25,4 +27,4 @@ Until 7 December 2026 the form sent enquiries to the client's GoHighLevel sub-ac
 
 ## Testing
 
-Never use a real guest's details. Use a clearly labelled synthetic enquiry on a preview deployment and confirm receipt in all three inboxes before release.
+Never use a real guest's details. Use a clearly labelled synthetic enquiry on a preview deployment and confirm receipt in all three inboxes before release. Local checks of the thank-you state should stub `POST /api/enquiries` so no email is sent.

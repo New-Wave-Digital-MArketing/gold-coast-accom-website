@@ -1,9 +1,35 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 
 type Status = "idle" | "sending" | "success" | "error";
+
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+function revealSuccess(node: HTMLElement) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rect = node.getBoundingClientRect();
+  const margin = 16;
+  const fullyVisible =
+    rect.top >= margin &&
+    rect.bottom <= window.innerHeight - margin &&
+    rect.width > 0 &&
+    rect.left >= 0 &&
+    rect.right <= window.innerWidth;
+  if (!fullyVisible) {
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    if (reduceMotion) root.style.scrollBehavior = "auto";
+    node.scrollIntoView({
+      behavior: reduceMotion ? "instant" : "smooth",
+      block: "center",
+      inline: "nearest",
+    });
+    if (reduceMotion) root.style.scrollBehavior = previous;
+  }
+  node.focus({ preventScroll: true });
+}
 
 export default function EnquiryForm({
   subject = "General website enquiry",
@@ -13,12 +39,20 @@ export default function EnquiryForm({
   compact?: boolean;
 }) {
   const [status, setStatus] = useState<Status>("idle");
+  const sendingRef = useRef(false);
+  const successRef = useRef<HTMLDivElement>(null);
+
+  useIsoLayoutEffect(() => {
+    if (status !== "success" || !successRef.current) return;
+    revealSuccess(successRef.current);
+  }, [status]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "sending") return;
+    if (sendingRef.current) return;
     const form = event.currentTarget;
     const values = Object.fromEntries(new FormData(form));
+    sendingRef.current = true;
     setStatus("sending");
     try {
       const response = await fetch("/api/enquiries", {
@@ -31,13 +65,31 @@ export default function EnquiryForm({
       setStatus("success");
     } catch {
       setStatus("error");
+    } finally {
+      sendingRef.current = false;
     }
   }
 
-  if (status === "success") return <div className="enquiry-success" role="status"><span aria-hidden="true">✓</span><h3>Thanks for getting in touch.</h3><p>Your enquiry has been sent to our team. We’ll reply using the contact details you provided.</p><button className="text-link" type="button" onClick={() => setStatus("idle")}>Send another enquiry</button></div>;
+  if (status === "success") {
+    return (
+      <div
+        className="enquiry-success"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        tabIndex={-1}
+        ref={successRef}
+      >
+        <span aria-hidden="true">✓</span>
+        <h3>Thanks for getting in touch.</h3>
+        <p>Your enquiry has been sent to our team. We’ll reply using the contact details you provided.</p>
+        <button className="text-link" type="button" onClick={() => setStatus("idle")}>Send another enquiry</button>
+      </div>
+    );
+  }
 
   return (
-    <form className={compact ? "enquiry-form compact" : "enquiry-form"} onSubmit={handleSubmit}>
+    <form className={compact ? "enquiry-form compact" : "enquiry-form"} onSubmit={handleSubmit} aria-busy={status === "sending"}>
       <label><span>Name *</span><input name="name" autoComplete="name" required maxLength={120} /></label>
       <label><span>Email *</span><input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
       <label><span>Phone *</span><input name="phone" type="tel" autoComplete="tel" required maxLength={30} /></label>
