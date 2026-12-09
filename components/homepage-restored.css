@@ -8,3 +8,20 @@
 .gh-video-control{position:absolute;right:max(28px,calc((100vw - 1280px)/2));top:24px;z-index:2;min-height:40px;padding:9px 14px;border:1px solid #ffffffaa;border-radius:3px;background:#163344b3;color:#fff;font:600 10px/1.4 "Montserrat",Arial,sans-serif;letter-spacing:.04em;cursor:pointer}
 .gh-video-control:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(max-width:620px){.gh-hero>.gh-hero-video{object-position:57% center}.gh-video-control{right:24px;top:14px}}
+.gh-hero>.gh-hero-video,.gh-hero>.gh-hero-video.is-playing{opacity:1;background:transparent}
+@media(max-width:700px){
+  .gca-home .gh-stays{padding-left:40px;padding-right:40px}
+  .gca-home .gca-property-embed-frame{height:min(62dvh,520px)}
+  .gh-footer-bottom,.gh-footer-bottom a,.gh-footer-contact,.gh-footer-contact a{font-size:12px}
+  .gh-footer-bottom a,.gh-footer-contact a{min-height:44px;display:inline-flex;align-items:center}
+}
+@media(orientation:landscape) and (max-height:500px){
+  .gca-home .site-header{height:52px}
+  .gh-hero{height:calc(100svh - 52px);min-height:0;align-items:center;padding-top:12px;padding-bottom:12px}
+  .gh-script{font-size:24px;margin-bottom:4px}
+  .gh-hero h1{font-size:28px;line-height:1.08;margin-bottom:8px}
+  .gh-hero-copy>p:not(.gh-script){font-size:13px;line-height:1.45;margin:0}
+  .gh-actions{margin-top:10px}
+  .gh-hero-note{display:none}
+  .gh-video-control{top:8px}
+}

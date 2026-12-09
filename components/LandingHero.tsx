@@ -8,10 +8,11 @@ type Props = {
   action: string;
   home?: boolean;
   caption?: string;
+  prominentTitle?: boolean;
 };
 
-export default function LandingHero({ title, location, description, image, imageAlt, action, home = false, caption }: Props) {
-  return <section className="lp-hero" aria-labelledby="landing-title">
+export default function LandingHero({ title, location, description, image, imageAlt, action, home = false, caption, prominentTitle = false }: Props) {
+  return <section className={prominentTitle ? "lp-hero lp-hero-title" : "lp-hero"} aria-labelledby="landing-title">
     {!home && <nav className="lp-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">{location}</span></nav>}
     <div className="lp-heading-row">
       <h1 id="landing-title">{title}</h1>

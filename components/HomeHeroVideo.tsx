@@ -32,7 +32,7 @@ export default function HomeHeroVideo() {
     <video
       ref={videoRef}
       className={`gh-hero-video${playing ? " is-playing" : ""}`}
-      src="/assets/gca-hero.mp4"
+      poster="/assets/gca-hero-poster.webp"
       muted
       loop
       playsInline
@@ -42,7 +42,9 @@ export default function HomeHeroVideo() {
       onPlay={() => setPlaying(true)}
       onPause={() => setPlaying(false)}
       onError={() => { setFailed(true); setPlaying(false); }}
-    />
+    >
+      <source src="/assets/gca-hero.mp4" type="video/mp4" />
+    </video>
     {!failed && <button className="gh-video-control" type="button" onClick={togglePlayback}>
       {playing ? "Pause background video" : "Play background video"}
     </button>}
