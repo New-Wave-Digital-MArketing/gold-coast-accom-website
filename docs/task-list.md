@@ -20,6 +20,7 @@ Updated 4 December 2026. Internal assignments, research and detailed operational
 
 ## Content and ongoing work
 
+- [x] Guest services content is on the homepage (`/#services`). `/services` and `/services/` redirect to `/`.
 - [ ] Map relevant historical keyword groups to existing pages and refresh priority evidence.
 - [ ] Improve unique location content and authentic imagery through previews.
 - [ ] Confirm shared hub/resource destination and link it from project index.

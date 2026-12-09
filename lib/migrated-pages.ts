@@ -44,15 +44,6 @@ export const migratedPages = {
     ],
     links: [{ href: "/contact", label: "Request a transfer quote" }, { href: "/corporate-accomodation", label: "Plan a corporate stay" }],
   },
-  services: {
-    title: "Gold Coast Accommodation and Guest Services",
-    description: "Plan your Gold Coast stay with accommodation search, local concierge enquiries, housekeeping and airport transfer assistance.",
-    sections: [
-      { heading: "Find your accommodation", body: "Browse current properties and enter your dates and guest numbers in our PropertyStack booking search. The selected listing provides current availability, prices, inclusions and booking conditions." },
-      { heading: "Make plans around your stay", body: "Ask our team about local experiences, additional housekeeping or airport transfers. Tell us what you need, when you need it and your group size. Extras are subject to supplier availability and are separately quoted and confirmed." },
-    ],
-    links: [{ href: "/properties", label: "Search available stays" }, { href: "/concierge", label: "Concierge enquiries" }, { href: "/house-keeping", label: "Housekeeping" }, { href: "/airport-transfers-and-chauffuer", label: "Airport transfers" }, { href: "/experiences", label: "Local experiences" }],
-  },
   "nature-based-stays-on-the-gold-coast": {
     title: "Plan a Gold Coast Stay Around Nature",
     description: "Plan beach walks and time outdoors around a Gold Coast stay. Ask our team to match your plans with a suitable available property.",
