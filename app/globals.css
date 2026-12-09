@@ -263,10 +263,13 @@ footer>div:not(.footer-brand):not(.footer-bottom) a { display:block; font-size:1
 .enquiry-form button:disabled { opacity:.6; cursor:wait; }
 .enquiry-form .full { grid-column:1/-1; }
 .enquiry-form small { text-align:center; color:var(--muted); font-size:8px; }
-.enquiry-success { padding:42px 25px; background:var(--ice); text-align:center; }
+.enquiry-success { padding:42px 25px; background:var(--ice); text-align:center; scroll-margin-block:32px; }
+.enquiry-success:focus { outline:2px solid var(--teal); outline-offset:4px; }
 .enquiry-success>span { font-size:38px; color:var(--teal); }
 .enquiry-success p { color:var(--muted); font-size:11px; line-height:1.7; }
 .enquiry-success button { background:none; margin-top:15px; }
+.contact-form-card > .enquiry-success { margin-block:auto; }
+.concierge-enquiry > .enquiry-success { align-self:center; }
 .concierge-hero { min-height:680px; padding:90px clamp(24px,7vw,110px); color:white; display:flex; align-items:flex-end; background:linear-gradient(90deg,rgba(5,48,67,.76),rgba(5,48,67,.12)),url("/wp-content/uploads/2024/10/finedine.png") center/cover; }
 .concierge-hero h1 { font-size:clamp(55px,7vw,92px); }
 .concierge-hero>div>p:last-child { max-width:580px; line-height:1.8; }
@@ -358,7 +361,8 @@ footer>div:not(.footer-brand):not(.footer-bottom) a { display:block; font-size:1
 .contact-details { margin-top:45px; border-top:1px solid #dfe5e5; }
 .contact-details p { padding:17px 0; margin:0; border-bottom:1px solid #dfe5e5; color:var(--muted); font-size:12px; }
 .contact-details span { display:block; color:var(--teal); font-size:8px; text-transform:uppercase; letter-spacing:.13em; margin-bottom:6px; }
-.contact-form-card { border:1px solid #dfe5e5; padding:38px; }
+.contact-form-card { border:1px solid #dfe5e5; padding:38px; display:flex; flex-direction:column; }
+.contact-form-card > .enquiry-form { flex:none; }
 .contact-form-card>.eyebrow { margin:0 0 24px; }
 .policy-layout { max-width:1180px; margin:0 auto; padding:105px 24px 130px; display:grid; grid-template-columns:.8fr 1.2fr; gap:100px; align-items:start; }
 .policy-layout aside { position:sticky; top:30px; }
