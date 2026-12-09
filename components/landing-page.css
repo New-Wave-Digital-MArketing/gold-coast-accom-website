@@ -19,12 +19,15 @@
 .lp-footer-bottom,.lp-footer-bottom a,.lp-footer-top>a:last-child{font-size:12px}
 .lp-footer-bottom a,.lp-footer-top>a:last-child{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:700px){
-  .lp-stays{padding-left:40px;padding-right:40px}
-  .lp-stays .gca-property-embed-frame{height:min(62dvh,520px)}
+  .lp-stays,.location-stays{padding-left:40px;padding-right:40px}
+  .gca-property-embed-frame,
+  .lp-stays .gca-property-embed-frame,
+  .location-stays .gca-property-embed-frame{height:min(62dvh,520px)}
   .gca-property-embed-top a,.gca-property-embed-help a{min-height:44px}
 }
 @media(orientation:landscape) and (max-height:500px){
-  .landing-page .site-header{height:52px}
+  .landing-page .site-header{height:52px;overflow:hidden}
+  .landing-page .brand-logo,.lp-footer-top .brand-logo{width:108px;height:40px}
   .lp-hero{padding-top:6px}
   .lp-breadcrumb{margin-bottom:4px}
   .lp-heading-row{margin-bottom:8px;gap:16px;align-items:center}

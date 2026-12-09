@@ -613,3 +613,16 @@ footer h3,.footer-brand>p,.footer-bottom,.footer-bottom a{font-size:12px}
 }
 .concierge-enquiry:has(> .enquiry-success){align-items:center}
 .concierge-enquiry > .enquiry-success{width:100%;text-align:center}
+.experience-detail-layout aside:has(> .enquiry-success),
+.padel-enquire > div:has(> .enquiry-success){
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  height:100%;
+}
+.experience-detail-layout aside > .enquiry-success,
+.padel-enquire > div > .enquiry-success{width:100%;text-align:center;margin-block:0}
+@media(orientation:landscape) and (max-height:500px){
+  .site-header{height:52px;overflow:hidden}
+  .brand-logo,.gca-home .brand-logo,.landing-page .brand-logo,.lp-footer-top .brand-logo{width:108px;height:40px}
+}

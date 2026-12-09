@@ -16,7 +16,8 @@
   .gh-footer-bottom a,.gh-footer-contact a{min-height:44px;display:inline-flex;align-items:center}
 }
 @media(orientation:landscape) and (max-height:500px){
-  .gca-home .site-header{height:52px}
+  .gca-home .site-header{height:52px;overflow:hidden}
+  .gca-home .brand-logo{width:108px;height:40px}
   .gh-hero{height:calc(100svh - 52px);min-height:0;align-items:center;padding-top:12px;padding-bottom:12px}
   .gh-script{font-size:24px;margin-bottom:4px}
   .gh-hero h1{font-size:28px;line-height:1.08;margin-bottom:8px}
