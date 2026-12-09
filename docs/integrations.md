@@ -25,6 +25,11 @@ Website measurement requires Vercel production and actual apex hostname. Preview
 
 Retain the Meta dataset despite its historical Hostaway display name. An old click-based Purchase rule is inactive to avoid counting payment attempts. Do not add duplicate purchase tags or re-enable that rule without evidence.
 
+## Media
+
+- Video sections: `lib/media.ts` (`pageMedia`, keyed by page path) rendered by `components/MediaFeatureSection.tsx` and `components/VideoEmbed.tsx`. Supports a file we host (in `public/` or a Vercel Blob URL, with poster), YouTube (privacy-enhanced domain) and Instagram Reels. YouTube and Instagram players load only after the guest presses play. Plays send a GA4 `video_start` event. Pages without an entry show no video section. Hosted MP4s are 5 MB or less and posters are WebP under 100 KB. The hosted poster loads when the frame enters the viewport. Footage with speech needs WebVTT captions (`speech: true`). Each section needs its own `id`. Reel entries need a poster. See [HANDOVER](../HANDOVER.md).
+- Instagram feed: `components/InstagramFeed.tsx`, inside `<main>` on landing pages. The server reads the Instagram API with `INSTAGRAM_ACCESS_TOKEN` (bearer header, not the query string), caches for an hour, and serves tiles through `next/image`. Without the token, or if Instagram fails, the section is hidden and the status is logged without the token. The long-lived token lasts about 60 days. Set `INSTAGRAM_TOKEN_EXPIRES_AT` and `CRON_SECRET`. A daily cron warns before expiry. There is no store for an automatic refresh. Steps are in [HANDOVER](../HANDOVER.md).
+
 ## Limits and continuity
 
 Page-view receipt was checked at launch. A genuine confirmed booking remains outstanding: check value, AUD, reservation/transaction ID and one event per booking, plus platform receipt. Direct visits do not prove Ads paid-click attribution. Do not create synthetic purchases or fake ad click IDs.

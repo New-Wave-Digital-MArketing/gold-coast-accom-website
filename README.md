@@ -15,12 +15,13 @@ This is the existing live project, not a new Cinajus/Smithkon staging pilot. Pre
 
 ## Develop and validate
 
-Use Node.js 20.9+ and the committed npm lockfile.
+Use Node.js 22.6 or newer and the committed npm lockfile.
 
 ```sh
 npm ci
 npm run dev
 npm run lint
+npm test
 npm run build
 ```
 
