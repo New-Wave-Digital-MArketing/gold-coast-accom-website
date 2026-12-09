@@ -30,7 +30,9 @@ function revealSuccess(node: HTMLElement) {
     rect.width > 0 &&
     rect.left >= 0 &&
     rect.right <= window.innerWidth;
-  if (!fullyVisible) {
+  const messageCenter = rect.top + rect.height / 2;
+  const offCenter = Math.abs(messageCenter - window.innerHeight / 2) > 48;
+  if (!fullyVisible || offCenter) {
     const root = document.documentElement;
     const previous = root.style.scrollBehavior;
     if (reduceMotion) root.style.scrollBehavior = "auto";

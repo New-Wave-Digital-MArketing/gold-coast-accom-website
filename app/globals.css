@@ -626,7 +626,9 @@ footer h3,.footer-brand>p,.footer-bottom,.footer-bottom a{font-size:12px}
 }
 .experience-detail-layout aside > .enquiry-success,
 .padel-enquire > div > .enquiry-success{width:100%;text-align:center;margin-block:0}
+.experience-detail-layout:has(.enquiry-success),
+.padel-enquire:has(.enquiry-success){padding-bottom:50vh}
 @media(orientation:landscape) and (max-height:500px){
-  .site-header{height:52px;overflow:hidden}
+  .site-header{height:52px}
   .brand-logo,.gca-home .brand-logo,.landing-page .brand-logo,.lp-footer-top .brand-logo{width:108px;height:40px}
 }

@@ -26,7 +26,7 @@
   .gca-property-embed-top a,.gca-property-embed-help a{min-height:44px}
 }
 @media(orientation:landscape) and (max-height:500px){
-  .landing-page .site-header{height:52px;overflow:hidden}
+  .landing-page .site-header{height:52px}
   .landing-page .brand-logo,.lp-footer-top .brand-logo{width:108px;height:40px}
   .lp-hero{padding-top:6px}
   .lp-breadcrumb{margin-bottom:4px}
