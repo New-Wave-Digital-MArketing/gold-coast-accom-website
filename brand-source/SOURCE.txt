@@ -1,0 +1,1 @@
+gca-brand-board.png is the supplied brand board. The header used to load the whole 1024×1536 file and crop it with an SVG viewBox of 32 33 252 96. public/assets/gca-logo-lockup.webp is that crop, scaled to 504×192, and is the file the header serves.

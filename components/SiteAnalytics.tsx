@@ -27,7 +27,7 @@ export default function SiteAnalytics() {
         var url = new URL(link.href, window.location.href);
         var name = url.protocol === 'mailto:' ? 'email_click'
           : url.protocol === 'tel:' ? 'phone_click'
-          : (url.hostname === 'book.psdirectbooking.com' || url.hostname === 'gold-coast-accommodations.book.psdirectbooking.com' || url.hostname === 'booking.goldcoast-accom.com.au') ? 'booking_handoff' : null;
+          : url.hostname === 'booking.goldcoast-accom.com.au' ? 'booking_handoff' : null;
         if (name) window.gtag('event', name, {
           page_path: window.location.pathname,
           link_domain: url.hostname,

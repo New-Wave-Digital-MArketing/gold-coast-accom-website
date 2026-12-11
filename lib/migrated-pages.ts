@@ -48,7 +48,7 @@ export const migratedPages = {
     title: "Gold Coast Accommodation and Guest Services",
     description: "Plan your Gold Coast stay with accommodation search, local concierge enquiries, housekeeping and airport transfer assistance.",
     sections: [
-      { heading: "Find your accommodation", body: "Browse current properties and enter your dates and guest numbers in our PropertyStack booking search. The selected listing provides current availability, prices, inclusions and booking conditions." },
+      { heading: "Find your accommodation", body: "Browse current properties and enter your dates and guest numbers in the booking search. The selected listing provides current availability, prices, inclusions and booking conditions." },
       { heading: "Make plans around your stay", body: "Ask our team about local experiences, additional housekeeping or airport transfers. Tell us what you need, when you need it and your group size. Extras are subject to supplier availability and are separately quoted and confirmed." },
     ],
     links: [{ href: "/properties", label: "Search available stays" }, { href: "/concierge", label: "Concierge enquiries" }, { href: "/house-keeping", label: "Housekeeping" }, { href: "/airport-transfers-and-chauffuer", label: "Airport transfers" }, { href: "/experiences", label: "Local experiences" }],

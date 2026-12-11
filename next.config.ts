@@ -41,6 +41,9 @@ const productionNoindexPath =
   `/:path((?!(?:${indexablePattern}|robots\\.txt|sitemap\\.xml|favicon\\.svg)/?$|(?:_next|assets|wp-content/uploads)/).+)`;
 
 const nextConfig: NextConfig = {
+  images: {
+    qualities: [75, 90],
+  },
   async headers() {
     return [
       {
@@ -57,6 +60,7 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      { source: "/assets/gca-brand-board.png", destination: "/assets/gca-logo-lockup.webp", permanent: true },
       { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
       { source: "/sitemap.rss", destination: "/sitemap.xml", permanent: true },
       { source: "/about-us", destination: "/about", permanent: true },
@@ -74,22 +78,22 @@ const nextConfig: NextConfig = {
       { source: "/experiences/private-dining", destination: "/concierge", permanent: true },
       {
         source: "/featureslistings/beachfront-luxury",
-        destination: "https://book.psdirectbooking.com/sites/gold-coast-accommodations/properties/beachfront-luxury",
+        destination: "https://booking.goldcoast-accom.com.au/properties/beachfront-luxury",
         permanent: true,
       },
       {
         source: "/featureslistings/elite-penthouse-escape",
-        destination: "https://book.psdirectbooking.com/sites/gold-coast-accommodations/properties/elite-penthouse-escape",
+        destination: "https://booking.goldcoast-accom.com.au/properties/elite-penthouse-escape",
         permanent: true,
       },
       {
         source: "/panoramic-penthouse",
-        destination: "https://book.psdirectbooking.com/sites/gold-coast-accommodations/properties/panoramic-penthouse-views",
+        destination: "https://booking.goldcoast-accom.com.au/properties/panoramic-penthouse-views",
         permanent: true,
       },
       {
         source: "/featureslistings/panoramic-penthouse-views",
-        destination: "https://book.psdirectbooking.com/sites/gold-coast-accommodations/properties/panoramic-penthouse-views",
+        destination: "https://booking.goldcoast-accom.com.au/properties/panoramic-penthouse-views",
         permanent: true,
       },
     ];

@@ -1,9 +1,9 @@
 type Props = { tag?: string; location: string };
 
 export default function PropertyListingsEmbed({ tag, location }: Props) {
-  const url = new URL("https://gold-coast-accommodations.book.psdirectbooking.com/embed/gold-coast-accommodations/properties");
+  const url = new URL("https://booking.goldcoast-accom.com.au/embed/gold-coast-accommodations/properties");
   if (tag) url.searchParams.set("tags", tag);
-  const allStaysUrl = "https://book.psdirectbooking.com/sites/gold-coast-accommodations/properties";
+  const allStaysUrl = "https://booking.goldcoast-accom.com.au/properties";
 
   return <div className="gca-property-embed">
     <div className="gca-property-embed-top">

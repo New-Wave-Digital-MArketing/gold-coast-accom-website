@@ -18,4 +18,4 @@ Preserve useful existing URLs and deliberate permanent redirects. Publish collec
 
 Use the agency GitHub organisation and Cinajus documentation pattern while retaining the current production framework/pipeline. Private research and operational detail stay in the agency workspace; see [the index](project-index.md).
 
-Genuine purchase receipt/attribution, booking custom-domain activation, extra collection tags and physical-device checks remain explicit follow-ups. Configured measurement is not fully verified purchase tracking.
+Genuine purchase receipt/attribution, extra collection tags and physical-device checks remain explicit follow-ups. Booking links use https://booking.goldcoast-accom.com.au/. Configured measurement is not fully verified purchase tracking.

@@ -14,7 +14,7 @@ Updated 4 December 2026. Internal assignments, research and detailed operational
 ## Operational follow-ups
 
 - [ ] Genuine confirmed-booking measurement: verify value, AUD, transaction ID and deduplication per platform; paid attribution requires eligible source evidence.
-- [ ] Confirm custom booking-domain activation/HTTPS before switching vendor links.
+- [x] Booking links use https://booking.goldcoast-accom.com.au/. HTTPS on that host was confirmed before the switch.
 - [ ] Verify extra inventory tags before enabling filtered collections.
 - [ ] Physical iOS/Android booking/enquiry checks.
 
