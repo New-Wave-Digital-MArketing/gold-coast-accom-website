@@ -8,7 +8,7 @@ export const migratedPages = {
     sections: [
       { heading: "Tell us about your audience", body: "If you create travel content, work with visitors or help people plan Gold Coast trips, we would like to hear what you have in mind. Send your website or public social profile, the audience you reach, your proposed travel dates and the type of collaboration you are considering." },
       { heading: "Agree the details first", body: "Accommodation, content deliverables, referral arrangements, discounts and payment terms must be agreed directly with our team. A request does not create a partnership or reserve a property. Please wait for written confirmation before promoting an offer or making travel plans around it." },
-      { heading: "Make a partnership enquiry", body: "Email info@abmgc.com.au with a short introduction and your proposal. Include any event dates, expected group size and the best way to reach you so our team can review the request." },
+      { heading: "Make a partnership enquiry", body: "Email admin@abmgc.com.au with a short introduction and your proposal. Include any event dates, expected group size and the best way to reach you so our team can review the request." },
     ],
     links: [{ href: "/contact", label: "Contact the team" }, { href: "/properties", label: "Explore current stays" }],
   },

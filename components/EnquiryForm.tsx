@@ -144,9 +144,9 @@ export default function EnquiryForm({
       <label className="full"><span>How can we help? *</span><textarea name="message" rows={5} required maxLength={3000} placeholder="Tell us about the property, dates or experience you have in mind." /></label>
       <div className="enquiry-honeypot" aria-hidden="true"><label>Leave this blank<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <label className="enquiry-consent full"><input name="consent" type="checkbox" value="yes" required /><span>I agree that Gold Coast Accom can use these details to respond to my enquiry. See the <Link href="/privacy">privacy policy</Link>.</span></label>
-      {status === "error" && <p className="enquiry-error full" role="alert">We couldn’t send your enquiry. Please try again or email <a href="mailto:info@abmgc.com.au">info@abmgc.com.au</a>.</p>}
+      {status === "error" && <p className="enquiry-error full" role="alert">We couldn’t send your enquiry. Please try again or email <a href="mailto:admin@abmgc.com.au">admin@abmgc.com.au</a>.</p>}
       <button className="button secondary full" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send enquiry"}</button>
-      <small className="full">Prefer to talk? Call <a href="tel:+61400721439">0400 721 439</a>.</small>
+      <small className="full">Prefer to talk? Call <a href="tel:+61482070149">0482 070 149</a>.</small>
     </form>
   );
 }

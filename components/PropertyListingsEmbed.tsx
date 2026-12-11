@@ -19,6 +19,6 @@ export default function PropertyListingsEmbed({ tag, location }: Props) {
       loading="lazy"
       className="gca-property-embed-frame"
     />
-    <p className="gca-property-embed-help">Search not loading? <a href={allStaysUrl} target="_blank" rel="noopener noreferrer">Browse all stays <span className="pb-sr-only">(opens in a new tab)</span></a> or <a href="mailto:info@abmgc.com.au">ask our local team</a>.</p>
+    <p className="gca-property-embed-help">Search not loading? <a href={allStaysUrl} target="_blank" rel="noopener noreferrer">Browse all stays <span className="pb-sr-only">(opens in a new tab)</span></a> or <a href="mailto:admin@abmgc.com.au">ask our local team</a>.</p>
   </div>;
 }

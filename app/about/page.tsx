@@ -16,7 +16,7 @@ export default function AboutPage(){return <main>
 
   <section className="about-intro">
     <div><p className="eyebrow">Our story</p><p className="script teal">A local approach to every stay.</p><h2>Built around the guest experience.</h2></div>
-    <div><p>Gold Coast Accom is the guest-facing brand from the local team behind Airbnb Management Gold Coast. Co-owners Sam and Ryan bring together local accommodation, experiences and concierge support for a more personal Gold Coast stay.</p><p>Our collection of homes is supported by local people who know the coast and care about the small details. We help guests spend less time organising and more time enjoying their stay.</p></div>
+    <div><p>Gold Coast Accom is the guest-facing brand from the local team behind Airbnb Management Gold Coast. Co-owners Sam Barnes and Ryan bring together local accommodation, experiences and concierge support for a more personal Gold Coast stay.</p><p>Our collection of homes is supported by local people who know the coast and care about the small details. We help guests spend less time organising and more time enjoying their stay.</p></div>
   </section>
 
   <section className="about-local">
@@ -30,7 +30,7 @@ export default function AboutPage(){return <main>
   </section>
 
   <section className="about-team">
-    <div><p className="eyebrow">The people behind your stay</p><p className="script teal">A small team with a lot of local know-how.</p><h2>Hospitality takes a team.</h2><p>Sam and Ryan lead the business, supported by specialists across guest experience, marketing and technology, interiors, finance and photography—plus a network of trusted cleaners, maintenance professionals and local service partners.</p><Link className="button secondary" href="/contact">Meet us through an enquiry</Link></div>
+    <div><p className="eyebrow">The people behind your stay</p><p className="script teal">A small team with a lot of local know-how.</p><h2>Hospitality takes a team.</h2><p>Sam Barnes and Ryan lead the business, supported by specialists across guest experience, marketing and technology, interiors, finance and photography—plus a network of trusted cleaners, maintenance professionals and local service partners.</p><Link className="button secondary" href="/contact">Meet us through an enquiry</Link></div>
     <div className="about-team-notes"><article><IconUsers/><h3>Hands-on leadership</h3><p>The owners remain close to the day-to-day guest and property experience.</p></article><article><IconSparkles/><h3>Trusted specialists</h3><p>Local expertise across styling, photography, maintenance and memorable extras.</p></article></div>
   </section>
 

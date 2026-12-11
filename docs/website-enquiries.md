@@ -6,7 +6,7 @@ The contact page and individual experience pages use the native enquiry form. Th
 - izabel@abmgc.com.au
 - admin@abmgc.com.au
 
-The email is sent from `enquiries@goldcoast-accom.com.au` with **reply-to set to the guest**, so staff reply directly from their inbox. The form shows success only after Resend accepts the email. On failure the guest is told to email info@abmgc.com.au.
+The email is sent from `enquiries@goldcoast-accom.com.au` with **reply-to set to the guest**, so staff reply directly from their inbox. The form shows success only after Resend accepts the email. On failure the guest is told to email admin@abmgc.com.au.
 
 The thank-you message replaces the form. On the contact page the card stays as tall as the introduction beside it, so the message is centred in that card instead of sitting at the top of an empty box. The message is then scrolled into view, if it is not already, and focused. The scroll is instant when the guest prefers reduced motion. The same behaviour is used for the concierge, experience and padel enquiry forms. Spam protection is still only the honeypot field plus the request-origin check.
 
