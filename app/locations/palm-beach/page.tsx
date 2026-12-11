@@ -41,7 +41,7 @@ export default function PalmBeachPage() {
     <a className="lp-skip-link" href="#main-content">Skip to content</a>
     <SiteHeader />
     <main id="main-content">
-      <LandingHero title="Palm Beach accommodation." location="Palm Beach" description="A place by the water. Space to settle in. Find your stay on the southern Gold Coast." image="/assets/palm-beach-coast.webp" imageAlt="Palm Beach coastline on the Gold Coast" action="Explore the stays" />
+      <LandingHero title="Palm Beach accommodation." location="Palm Beach" description="A place by the water. Space to settle in. Find your stay on the southern Gold Coast." image="/assets/palm-beach-coast.webp" imageAlt="Palm Beach coastline on the Gold Coast" action="Explore the stays" prominentTitle />
       <section className="lp-section lp-stays" id="stays" aria-labelledby="stays-title">
         <div className="lp-section-heading"><h2 id="stays-title">Find your Palm Beach stay.</h2><p>Choose your dates. Make yourself at home.</p></div>
         <PropertyListingsEmbed tag={bookingCollections.palmBeach.tag ?? undefined} location="Palm Beach" />

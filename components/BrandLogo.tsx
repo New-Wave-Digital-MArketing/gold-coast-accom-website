@@ -1,8 +1,17 @@
-// Show the exact supplied lockup until the original vector artwork is available.
-export default function BrandLogo() {
+import Image from "next/image";
+
+// Lockup cropped from brand-source/gca-brand-board.png (the 32,33 252×96 region the header SVG used).
+export default function BrandLogo({ priority = false }: { priority?: boolean }) {
   return (
-    <svg className="brand-logo" viewBox="32 33 252 96" role="img" aria-label="Gold Coast Accom" focusable="false">
-      <image href="/assets/gca-brand-board.png" width="1024" height="1536" />
-    </svg>
+    <span className="brand-logo">
+      <Image
+        src="/assets/gca-logo-lockup.webp"
+        alt=""
+        fill
+        sizes="210px"
+        quality={90}
+        priority={priority}
+      />
+    </span>
   );
 }

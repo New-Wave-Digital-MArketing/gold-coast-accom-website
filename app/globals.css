@@ -252,7 +252,7 @@ footer>div:not(.footer-brand):not(.footer-bottom) a { display:block; font-size:1
 .enquiry-form { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
 .enquiry-form label { border:1px solid #dfe5e5; padding:12px; }
 .enquiry-form label>span { display:block; color:var(--teal); text-transform:uppercase; letter-spacing:.12em; font-size:8px; margin-bottom:7px; font-weight:600; }
-.enquiry-form input,.enquiry-form textarea { width:100%; border:0; outline:0; resize:vertical; color:var(--ink); font:inherit; font-size:12px; }
+.enquiry-form input,.enquiry-form textarea { width:100%; border:0; outline:0; resize:vertical; color:var(--ink); font:inherit; font-size:16px; }
 .enquiry-form input:focus-visible,.enquiry-form textarea:focus-visible { outline:2px solid var(--teal); outline-offset:4px; }
 .enquiry-form .enquiry-honeypot { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
 .enquiry-form .enquiry-consent { display:flex; align-items:flex-start; gap:10px; border:0; padding:2px 0; }
@@ -561,5 +561,74 @@ footer>div:not(.footer-brand):not(.footer-bottom) a { display:block; font-size:1
 }
 
 /* Approved brand-board lockup. */
-.brand-logo{width:210px;height:72px;overflow:hidden;filter:brightness(1.025)}
+.brand-logo{position:relative;display:block;width:210px;height:72px;overflow:hidden;filter:brightness(1.025);flex:none}
+.brand .brand-logo img{width:100%;height:100%;object-fit:contain;object-position:left center}
 @media(max-width:620px){.brand-logo{width:180px;height:62px}}
+
+.sr-only,
+.pb-sr-only{
+  position:absolute !important;
+  width:1px !important;
+  height:1px !important;
+  padding:0 !important;
+  margin:-1px !important;
+  overflow:hidden !important;
+  clip:rect(0,0,0,0) !important;
+  clip-path:inset(50%) !important;
+  white-space:nowrap !important;
+  border:0 !important;
+}
+
+footer>div:not(.footer-brand):not(.footer-bottom) a{font-size:12px;min-height:44px;display:flex;align-items:center;margin:0}
+footer h3,.footer-brand>p,.footer-bottom,.footer-bottom a{font-size:12px}
+.footer-contact{display:flex;flex-direction:column;align-items:flex-start;margin-top:8px}
+.footer-contact a{min-height:44px;display:inline-flex;align-items:center;font-size:12px;color:var(--muted)}
+.footer-bottom{align-items:center;gap:8px 16px}
+.footer-bottom a{min-height:44px;display:inline-flex;align-items:center}
+
+.editorial-hero h1,.policy-layout aside h1,.listing-hero h1{max-width:100%;overflow-wrap:break-word}
+@media(max-width:420px){
+  .editorial-hero{padding-left:20px;padding-right:20px}
+  .editorial-hero h1{font-size:30px;letter-spacing:-.042em;line-height:1.08}
+  .policy-layout{padding-left:20px;padding-right:20px}
+  .policy-layout aside h1{font-size:30px;letter-spacing:-.04em;line-height:1.12}
+}
+
+.gca-property-embed-frame{display:block;width:100%;border:0;height:min(720px,80dvh);background:#fff}
+@media(max-width:700px){
+  .results-section{padding-left:40px;padding-right:40px}
+  .gca-property-embed-frame{height:min(62dvh,520px)}
+  .gca-property-embed-top a,.gca-property-embed-help a{min-height:44px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+
+.contact-form-card:has(> .enquiry-success){
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.contact-form-card:has(> .enquiry-success) > .enquiry-success{
+  margin-block:0;
+  width:100%;
+  text-align:center;
+}
+.concierge-enquiry:has(> .enquiry-success){align-items:center}
+.concierge-enquiry > .enquiry-success{width:100%;text-align:center}
+.experience-detail-layout aside:has(> .enquiry-success),
+.padel-enquire > div:has(> .enquiry-success){
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  height:100%;
+}
+.experience-detail-layout aside > .enquiry-success,
+.padel-enquire > div > .enquiry-success{width:100%;text-align:center;margin-block:0}
+.experience-detail-layout:has(.enquiry-success),
+.padel-enquire:has(.enquiry-success){padding-bottom:50vh}
+@media(orientation:landscape) and (max-height:500px){
+  .site-header{height:52px}
+  .brand-logo,.gca-home .brand-logo,.landing-page .brand-logo,.lp-footer-top .brand-logo{width:108px;height:40px}
+}
