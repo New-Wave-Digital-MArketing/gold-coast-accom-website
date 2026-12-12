@@ -632,3 +632,36 @@ footer h3,.footer-brand>p,.footer-bottom,.footer-bottom a{font-size:12px}
   .site-header{height:52px}
   .brand-logo,.gca-home .brand-logo,.landing-page .brand-logo,.lp-footer-top .brand-logo{width:108px;height:40px}
 }
+
+/* Mobile booking widget scrolling fix */
+@media (max-width: 767px) {
+  .gca-mobile-fullscreen .gca-property-embed-frame {
+    display: none;
+  }
+
+  .gca-mobile-fullscreen .gca-property-embed-top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .gca-mobile-fullscreen .gca-property-embed-top a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 22px;
+    background-color: #087582;
+    color: #ffffff;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .gca-mobile-fullscreen .gca-property-embed-top a:hover {
+    background-color: #065d68;
+    color: #ffffff;
+  }
+}
