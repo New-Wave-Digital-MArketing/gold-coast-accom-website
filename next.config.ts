@@ -44,8 +44,33 @@ const nextConfig: NextConfig = {
   images: {
     qualities: [75, 90],
   },
-  async headers() {
+    async headers() {
     return [
+      {
+        source: "/:path*",
+        headers: [
+          {
+            key: "X-Content-Type-Options",
+            value: "nosniff",
+          },
+          {
+            key: "X-Frame-Options",
+            value: "SAMEORIGIN",
+          },
+          {
+            key: "Referrer-Policy",
+            value: "strict-origin-when-cross-origin",
+          },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=()",
+          },
+          {
+            key: "Content-Security-Policy-Report-Only",
+            value: "default-src 'self'; object-src 'none'; base-uri 'self';",
+          },
+        ],
+      },
       {
         source: "/:path*",
         has: [{ type: "host", value: ".*\\.vercel\\.app" }],
